@@ -38,23 +38,48 @@
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-text">
-        <h1 class="hero-title">
-          <span class="line-first">
-            <img class="kelapa" src="image/kelapa.png" alt="">
-            <span>Jelajahi</span>
-          </span>
-          <span>Keindahan</span><br>
-          <span>Pantai Gunungkidul</span>
-        </h1>
-        <p class="hero-desc">
-          Biarkan debur ombak, pasir putih, dan cakrawala biru membawamu menemukan ketenangan yang baru.
-          Dari tebing yang menawan hingga hamparan pasir yang memukau, temukan keindahan tersembunyi
-          di pesisir Gunungkidul, Yogyakarta.
-        </p>
+    <!-- HERO (slider) -->
+    <section class="hero" aria-roledescription="carousel" aria-label="Sorotan Pantai Kita">
+      <div class="hero-slides">
+
+        <!-- Slide 1: pembuka -->
+        <div class="slide active" role="group" aria-roledescription="slide">
+          <div class="hero-text">
+            <h1 class="hero-title">
+              <span class="line-first">
+                <img class="kelapa" src="image/kelapa.png" alt="">
+                <span>Jelajahi</span>
+              </span>
+              <span>Keindahan</span><br>
+              <span>Pantai Gunungkidul</span>
+            </h1>
+            <p class="hero-desc">
+              Biarkan debur ombak, pasir putih, dan cakrawala biru membawamu menemukan ketenangan yang baru.
+              Dari tebing yang menawan hingga hamparan pasir yang memukau, temukan keindahan tersembunyi
+              di pesisir Gunungkidul, Yogyakarta.
+            </p>
+          </div>
+        </div>
+
+        <!-- Slide 2: tips -->
+        <div class="slide slide-tips" data-overlay role="group" aria-roledescription="slide">
+          <div class="hero-text hero-text-tips">
+            <h2 class="hero-title">Tips Tambahan Sebelum Berkunjung ke Pantai</h2>
+            <ul class="tips-list">
+              <li>Gunakan tabir surya untuk melindungi kulit dari sinar matahari.</li>
+              <li>Bawa air minum yang cukup agar tidak mengalami dehidrasi.</li>
+              <li>Gunakan pakaian dan alas kaki yang nyaman.</li>
+              <li>Simpan barang berharga di tempat yang aman.</li>
+              <li>Periksa prakiraan cuaca sebelum berangkat.</li>
+            </ul>
+          </div>
+        </div>
+
       </div>
+
+      <button class="hero-arrow hero-prev" type="button" aria-label="Slide sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="hero-arrow hero-next" type="button" aria-label="Slide berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="hero-dots" role="tablist" aria-label="Pilih slide"></div>
     </section>
 
     <!-- DESTINASI POPULER -->
@@ -115,5 +140,6 @@
 
   <footer class="footer"></footer>
 
+  <script src="script.js" defer></script>
 </body>
 </html>
