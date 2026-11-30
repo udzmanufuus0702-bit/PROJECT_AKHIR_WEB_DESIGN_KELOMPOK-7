@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/login.css?v=2">
+  <script src="js/login-status.js"></script>
+<script src="js/login.js"></script>
 </head>
 
 <body class="login-page">
@@ -31,6 +33,11 @@
           <input type="email" id="email" name="email" placeholder="Masukkan Akun Email" autocomplete="email">
           <p class="login-error" id="emailError" role="alert"></p>
         </div>
+        
+        <div class="login-register">
+          <p>Belum punya akun?</p>
+          <a href="register.html">Sign Up</a>
+        </div>
 
         <div class="login-field">
           <label for="password">Password</label>
@@ -49,6 +56,22 @@
               </svg>
             </button>
           </div>
+        </div>
+
+        <div class="login-social">
+            <p>Atau Masuk Dengan</p>
+
+          <div class="social-icons">
+            <button type="button" id="instagramLogin" aria-label="Login dengan Instagram">
+            <img src="image/instagram.png" alt="Instagram">
+            </button>
+
+            <button type="button" id="googleLogin" aria-label="Login dengan Google">
+            <img src="image/google.png" alt="Google">
+            </button>
+          </div>
+        </div>
+
           <p class="login-error" id="passwordError" role="alert"></p>
         </div>
 

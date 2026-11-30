@@ -147,20 +147,49 @@ body.login-page *::after { box-sizing: border-box; }
 .login-other .login-small { margin-bottom: 10px; }
 
 .login-social {
+  margin: 20px 0;
+  text-align: center;
+}
+
+.login-social p {
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--login-primary);
+}
+
+.social-icons {
   display: flex;
   justify-content: center;
-  gap: 14px;
+  align-items: center;
+  gap: 22px;
 }
-.login-social-btn {
-  display: inline-flex;
-  width: 32px;
-  height: 32px;
-  color: var(--login-primary);
-  transition: transform .2s, color .2s;
+
+.social-icons button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: transform .2s;
 }
-.login-social-btn svg { width: 100%; height: 100%; }
-.login-social-btn:hover { transform: translateY(-3px) scale(1.1); color: var(--login-primary-dark); }
-.login-social-btn:focus-visible { outline: 2px solid var(--login-primary); outline-offset: 3px; border-radius: 8px; }
+
+.social-icons button:hover {
+  transform: translateY(-3px) scale(1.1);
+}
+
+.social-icons button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.social-icons button:focus-visible {
+  outline: 2px solid var(--login-primary);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
 
 .login-signin { margin-bottom: 18px; }
 .login-signin .login-small { margin-bottom: 2px; }
