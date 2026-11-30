@@ -1,0 +1,174 @@
+:root {
+  --tk-bg: #DAF6F6;
+  --tk-primary: #245B60;
+  --tk-white: #FFFFFF;
+  --tk-card: #B0ECEA;
+  --tk-card-border: #87D6D3;
+}
+
+.page-tentang {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--tk-bg);
+  font-family: "Poppins", sans-serif;
+  color: var(--tk-primary);
+}
+
+.page-tentang main { flex: 1; }
+
+.tk-hero {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  background:
+    linear-gradient(90deg, rgba(36, 91, 96, 0) 30%, rgba(36, 91, 96, .85) 100%),
+    url("../image/banner-tentang-kami.jpg") center / cover no-repeat,
+    #3fa9b5; 
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.tk-hero-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 clamp(16px, 5vw, 64px) 28px;
+}
+
+.tk-hero-icon {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.tk-hero h1 {
+  margin: 0;
+  color: var(--tk-white);
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+}
+
+.tk-container {
+  width: min(1000px, 100% - 32px);
+  margin: 48px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.tk-card {
+  background: var(--tk-card);
+  border: 1.5px solid var(--tk-card-border);
+  border-radius: 30px;
+  padding: clamp(24px, 4vw, 44px) clamp(20px, 5vw, 56px);
+  box-shadow: 0 6px 18px rgba(36, 91, 96, .08);
+}
+
+.tk-about p {
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+  font-size: clamp(.95rem, 1.6vw, 1.1rem);
+  line-height: 1.9;
+}
+
+.tk-contact {
+  padding-top: clamp(20px, 3vw, 28px);
+  padding-bottom: clamp(28px, 5vw, 48px);
+}
+
+.tk-contact h2 {
+  margin: 0 0 10px;
+  text-align: center;
+  font-family: "Mali", "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  letter-spacing: .5px;
+}
+
+.tk-contact-list {
+  margin: 0 auto;
+  width: fit-content;
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: auto auto;
+  row-gap: 4px;
+  column-gap: 4px;
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.tk-contact-row { display: contents; }
+
+.tk-contact-row dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.tk-contact-row dt svg {
+  width: 16px;
+  height: 16px;
+  color: var(--tk-primary);
+  flex-shrink: 0;
+}
+
+.tk-contact-row dd {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.tk-contact-row dd::before {
+  content: ":";
+  margin-right: 6px;
+}
+
+.tk-contact-row dd a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tk-contact-row dd a:hover { text-decoration: underline; }
+
+.tk-footer {
+  margin-top: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tk-footer-logo {
+  width: 160px;
+  height: auto;
+}
+
+.tk-copyright {
+  margin: 10px 0 24px;
+  font-weight: 700;
+  font-size: .85rem;
+  color: var(--tk-primary);
+}
+
+.tk-footer-bar {
+  width: 100%;
+  height: 28px;
+  background: var(--tk-primary);
+}
+
+@media (max-width: 600px) {
+  .tk-hero { height: 200px; }
+  .tk-hero-icon { width: 42px; height: 42px; }
+
+  .tk-contact-list { font-size: .85rem; }
+}
