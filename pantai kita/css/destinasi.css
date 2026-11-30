@@ -1,0 +1,141 @@
+/* ===================== DESTINASI (halaman destinasi.html) ===================== */
+.page-hero {
+  position: relative;
+  background: url("../image/destinasi.jpeg") center / cover no-repeat;
+  min-height: clamp(200px, 20vw, 300px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: clamp(20px, 2.4vw, 36px) clamp(20px, 5vw, 80px);
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(36, 91, 96, .55) 0%, rgba(36, 91, 96, 0) 65%);
+}
+
+.page-hero-text {
+  position: relative;
+  z-index: 1;
+  text-align: right;
+  color: var(--white);
+}
+
+.page-hero-title {
+  font-family: "Mali", cursive;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+  line-height: 1.15;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(10px, 1.2vw, 18px);
+  margin-bottom: 6px;
+}
+.page-hero-title img { height: 1em; width: auto; }
+
+.page-hero-sub {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: clamp(.9rem, 1.1vw, 1.05rem);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .3);
+}
+
+.dest-section {
+  padding: clamp(20px, 2.6vw, 36px) clamp(16px, 4vw, 64px) clamp(28px, 3vw, 44px);
+}
+
+.dest-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.6vw, 22px);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.dest-card {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  background: #B2EEE9;
+  border: 1px solid rgba(25, 136, 127, .35);
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.dest-photo {
+  flex: 0 0 clamp(190px, 33%, 420px);
+  width: clamp(190px, 33%, 420px);
+  min-height: clamp(150px, 12vw, 190px);
+  object-fit: cover;
+  border-radius: 28px;
+}
+
+.dest-body {
+  flex: 1;
+  min-width: 0;
+  padding: clamp(14px, 1.4vw, 22px) clamp(70px, 7vw, 110px) clamp(14px, 1.4vw, 22px) clamp(16px, 1.8vw, 28px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.dest-name {
+  font-family: "Mali", cursive;
+  font-weight: 700;
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
+  color: var(--teal);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.dest-loc {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: clamp(.85rem, 1vw, .95rem);
+  color: var(--dark);
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.dest-loc svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: .22em; color: var(--teal); }
+
+.dest-desc {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: clamp(.88rem, 1.05vw, 1rem);
+  line-height: 1.55;
+  color: var(--dark);
+}
+
+.dest-arrow {
+  position: absolute;
+  right: clamp(16px, 2vw, 30px);
+  bottom: clamp(12px, 1.4vw, 20px);
+  display: flex;
+  transition: transform .2s;
+}
+.dest-arrow img { width: clamp(28px, 2.6vw, 38px); height: auto; }
+.dest-arrow:hover { transform: translateX(4px); }
+
+@media (max-width: 700px) {
+  .dest-photo { flex-basis: 36%; width: 36%; min-height: 170px; border-radius: 22px; }
+  .dest-card { border-radius: 22px; }
+  .dest-body { padding-right: 56px; }
+}
+
+@media (max-width: 520px) {
+  .dest-card { flex-direction: column; }
+  .dest-photo { flex-basis: auto; width: 100%; height: 190px; min-height: 0; }
+  .dest-body { padding: 14px 16px 52px; }
+  .page-hero { justify-content: center; }
+  .page-hero-text { text-align: center; }
+  .page-hero-title { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dest-arrow { transition: none; }
+}
