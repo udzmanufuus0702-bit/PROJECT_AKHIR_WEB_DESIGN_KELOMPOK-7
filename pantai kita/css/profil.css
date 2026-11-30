@@ -1,76 +1,240 @@
-.profil-photo { position: relative; width: 90px; height: 90px; margin: 0 auto 22px; }
+
+/* =========================
+   FOTO PROFIL
+========================= */
+
+.profil-photo {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 6px;
+}
+
+/* Lingkaran avatar */
 .profil-avatar {
-  width: 90px; height: 90px;
-  border-radius: 50%;
-  border: 3px solid #245B60;
+  display: block;
+  width: 104px;
+  height: 104px;
+  padding: 0;
   overflow: hidden;
-  background: #FFFFFF;
+
+  border: 3px solid var(--mint-border, #9cdad5);
+  border-radius: 50%;
+  background: var(--mint-pill, #e0f5f3);
+
   cursor: pointer;
+  transition: border-color .2s, transform .2s;
 }
-.profil-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+.profil-avatar:hover {
+  border-color: var(--teal-main, #1e7b74);
+  transform: scale(1.03);
+}
+
+.profil-avatar:focus-visible {
+  outline: 3px solid rgba(30, 123, 116, .3);
+  outline-offset: 3px;
+}
+
+.profil-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Ikon kamera */
 .profil-camera {
-  position: absolute; right: -6px; bottom: -2px;
-  width: 32px; height: 32px;
-  display: flex; align-items: center; justify-content: center;
-  padding: 0; border-radius: 50%;
-  border: 2px solid #B0ECEA; background: #245B60; color: #FFFFFF;
-  cursor: pointer; transition: background .2s, transform .2s;
-}
-.profil-camera svg { width: 16px; height: 16px; }
-.profil-camera:hover { background: #1a4448; transform: scale(1.08); }
-.profil-camera:focus-visible { outline: 3px solid rgba(36, 91, 96, .4); outline-offset: 2px; }
+  position: absolute;
+  right: -3px;
+  bottom: 2px;
 
-.login-card input[readonly] { background: rgba(255, 255, 255, .6); cursor: not-allowed; }
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-.profil-outline {
-  width: 100%; height: 46px; margin-top: 12px;
-  background: transparent; color: #245B60;
-  border: 2px solid #245B60; border-radius: 50px;
-  font-family: inherit; font-size: 14px; font-weight: 700;
-  cursor: pointer; transition: background .2s, color .2s, transform .1s;
-}
-.profil-outline:hover { background: #245B60; color: #FFFFFF; }
-.profil-outline:active { transform: scale(.98); }
-.profil-outline:focus-visible { outline: 3px solid rgba(36, 91, 96, .4); outline-offset: 2px; }
+  width: 36px;
+  height: 36px;
+  padding: 0;
 
-.profil-toast {
-  position: fixed; left: 50%; top: 24px;
-  transform: translate(-50%, -20px);
-  max-width: calc(100% - 32px); padding: 12px 22px;
-  border-radius: 50px; background: #245B60; color: #FFFFFF;
-  font-size: 13px; font-weight: 600; text-align: center;
-  opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 10;
-}
-.profil-toast.show { opacity: 1; transform: translate(-50%, 0); }
-.profil-toast.error { background: #B3261E; }
+  border: 3px solid var(--white, #fff);
+  border-radius: 50%;
+  background: var(--teal-main, #1e7b74);
+  color: white;
 
-.profil-warning {
-  margin: 0 0 16px; padding: 10px 14px; border-radius: 10px;
-  background: #fff; color: #B3261E; font-size: 13px; font-weight: 600;
+  cursor: pointer;
+  transition: .2s ease;
 }
+
+.profil-camera svg {
+  width: 17px;
+  height: 17px;
+}
+
+.profil-camera:hover {
+  background: var(--teal-hover, #16625c);
+  transform: scale(1.08);
+}
+
+.profil-camera:focus-visible {
+  outline: 3px solid rgba(30, 123, 116, .3);
+  outline-offset: 2px;
+}
+
+/* Petunjuk foto */
+.profil-photo-hint {
+  margin: 0 0 24px;
+  text-align: center;
+  color: var(--teal-muted, #4e918b);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Email readonly */
+.login-card input[readonly] {
+  background: #f1f8f7;
+  border-color: #d3eae7;
+  color: var(--teal-muted, #4e918b);
+  cursor: not-allowed;
+}
+
+/* =========================
+   TOMBOL LOGOUT
+========================= */
+
+.profil-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  width: 100%;
+  min-height: 46px;
+  margin-top: 12px;
+  padding: 11px 20px;
+
+  background: #fff;
+  border: 1.5px solid #e4a6a6;
+  border-radius: 9999px;
+
+  color: #b3261e;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.profil-logout svg {
+  width: 18px;
+  height: 18px;
+}
+
+.profil-logout:hover {
+  background: #fff0ef;
+  border-color: #b3261e;
+  color: #a51f19;
+}
+
+.profil-logout:active {
+  transform: scale(.98);
+}
+
+.profil-logout:focus-visible {
+  outline: 3px solid rgba(179, 38, 30, .2);
+  outline-offset: 3px;
+}
+
+/* =========================
+   TOAST NOTIFICATION
+========================= */
 
 .profil-toast {
   position: fixed;
-  bottom: 25px;
   left: 50%;
-  transform: translate(-50%, 20px);
-  background: #245B60;
-  color: #FFFFFF;
-  padding: 12px 24px;
-  border-radius: 999px;
-  font-family: "Poppins", sans-serif;
+  bottom: 25px;
+  z-index: 9999;
+
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 12px 22px;
+
+  border-radius: 9999px;
+  background: var(--teal-main, #1e7b74);
+  color: white;
+
+  font-family: inherit;
   font-size: 13px;
   font-weight: 600;
+  text-align: center;
+
   opacity: 0;
   visibility: hidden;
-  transition: 0.3s ease;
-  z-index: 9999;
-  text-align: center;
-  max-width: calc(100% - 32px);
+  pointer-events: none;
+
+  transform: translate(-50%, 15px);
+  transition: .25s ease;
 }
 
 .profil-toast.show {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, 0);
+}
+
+.profil-toast.error {
+  background: #b3261e;
+}
+
+/* Pesan peringatan */
+.profil-warning {
+  margin-bottom: 16px;
+  padding: 10px 14px;
+
+  border-radius: 12px;
+  background: #fff0ef;
+  color: #b3261e;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+  .profil-photo {
+    width: 94px;
+    height: 94px;
+  }
+
+  .profil-avatar {
+    width: 94px;
+    height: 94px;
+  }
+
+  .profil-camera {
+    width: 33px;
+    height: 33px;
+  }
+
+  .profil-photo-hint {
+    margin-bottom: 20px;
+  }
+
+  .profil-logout {
+    min-height: 44px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profil-photo *,
+  .profil-logout,
+  .profil-toast {
+    transition: none !important;
+  }
 }

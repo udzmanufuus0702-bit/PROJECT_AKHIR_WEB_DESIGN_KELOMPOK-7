@@ -31,18 +31,41 @@
 
       <form id="profilForm" novalidate>
 
-        <div class="profil-photo">
-          <div class="profil-avatar">
-            <img id="avatarImg" src="" alt="Foto profil">
+       <div class="profil-photo">
+            <button
+              type="button"
+              class="profil-avatar"
+              id="avatarBtn"
+              aria-label="Pilih foto profil"
+            >
+              <img id="avatarImg" src="" alt="Foto profil">
+            </button>
+
+            <button
+              type="button"
+              class="profil-camera"
+              id="cameraBtn"
+              aria-label="Ganti foto profil"
+            >
+              <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </button>
+
+            <input
+              type="file"
+              id="photoInput"
+              accept="image/png,image/jpeg,image/webp"
+              hidden
+            >
+
           </div>
-          <button type="button" class="profil-camera" id="cameraBtn" aria-label="Ganti foto profil">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-              <circle cx="12" cy="13" r="4"/>
-            </svg>
-          </button>
-          <input type="file" id="photoInput" accept="image/*" hidden>
-        </div>
+
+          <p class="profil-photo-hint">Klik foto untuk mengganti</p>
 
         <div class="login-field">
           <label for="nama">Nama Lengkap</label>
@@ -60,8 +83,20 @@
           <input type="text" id="bio" name="bio" placeholder="Penjelajah Pantai Nusantara" maxlength="80">
         </div>
 
-        <button type="submit" class="login-submit">Simpan Perubahan</button>
-        <button type="button" class="login-outline" id="logoutBtn">Logout</button>
+        <button type="submit" class="login-submit">
+        Simpan Perubahan
+        </button>
+
+        <button type="button" class="profil-logout" id="logoutBtn">
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Logout
+      </button>
       </form>
     </section>
   </main>

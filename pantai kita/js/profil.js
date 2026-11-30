@@ -1,8 +1,9 @@
 
 document.addEventListener('DOMContentLoaded', function () {
+
   const Auth = window.PantaiKitaAuth;
 
-  if (!Auth.requireLogin('login.html')) return;
+  if (!Auth || !Auth.requireLogin('login.html')) return;
 
   const user = Auth.getUser();
 
@@ -10,100 +11,139 @@ document.addEventListener('DOMContentLoaded', function () {
   const nama = document.getElementById('nama');
   const email = document.getElementById('email');
   const bio = document.getElementById('bio');
+
   const avatarImg = document.getElementById('avatarImg');
+  const avatarBtn = document.getElementById('avatarBtn');
   const cameraBtn = document.getElementById('cameraBtn');
   const photoInput = document.getElementById('photoInput');
+
   const logoutBtn = document.getElementById('logoutBtn');
   const namaError = document.getElementById('namaError');
   const toast = document.getElementById('toast');
 
+  // Mengisi data profil
   nama.value = user.name || '';
   email.value = user.email || '';
   bio.value = user.bio || '';
+
   avatarImg.src = Auth.avatarFor(user);
 
-  function showToast(message) {
+  // Notifikasi
+  let toastTimer;
+
+  function showToast(message, isError = false) {
+    clearTimeout(toastTimer);
+
     toast.textContent = message;
+    toast.classList.toggle('error', isError);
     toast.classList.add('show');
 
-    setTimeout(function () {
+    toastTimer = setTimeout(function () {
       toast.classList.remove('show');
     }, 2500);
   }
 
-  cameraBtn.addEventListener('click', function () {
+  // Membuka file explorer
+  function openPhotoPicker() {
     photoInput.click();
-  });
+  }
 
+  cameraBtn.addEventListener('click', openPhotoPicker);
+  avatarBtn.addEventListener('click', openPhotoPicker);
+
+  // Memilih dan memproses foto
   photoInput.addEventListener('change', function () {
+
     const file = photoInput.files[0];
 
     if (!file) return;
 
-    if (!file.type.startsWith('image/')) {
-      showToast('File harus berupa gambar.');
+    const allowedTypes = [
+      'image/jpeg',
+      'image/png',
+      'image/webp'
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      showToast('Gunakan foto JPG, PNG, atau WebP.', true);
       photoInput.value = '';
       return;
     }
 
     if (file.size > 2 * 1024 * 1024) {
-      showToast('Ukuran foto maksimal 2 MB.');
+      showToast('Ukuran foto maksimal 2 MB.', true);
       photoInput.value = '';
       return;
     }
 
-    const image = new Image();
     const objectURL = URL.createObjectURL(file);
+    const image = new Image();
 
     image.onload = function () {
-      const canvas = document.createElement('canvas');
-      const size = 300;
 
-      canvas.width = size;
-      canvas.height = size;
+      try {
+        const canvas = document.createElement('canvas');
+        const size = 300;
 
-      const ctx = canvas.getContext('2d');
+        canvas.width = size;
+        canvas.height = size;
 
-      const scale = Math.max(
-        size / image.width,
-        size / image.height
-      );
+        const ctx = canvas.getContext('2d');
 
-      const width = image.width * scale;
-      const height = image.height * scale;
+        const scale = Math.max(
+          size / image.width,
+          size / image.height
+        );
 
-      ctx.drawImage(
-        image,
-        (size - width) / 2,
-        (size - height) / 2,
-        width,
-        height
-      );
+        const width = image.width * scale;
+        const height = image.height * scale;
 
-      const photo = canvas.toDataURL('image/jpeg', 0.75);
+        ctx.drawImage(
+          image,
+          (size - width) / 2,
+          (size - height) / 2,
+          width,
+          height
+        );
 
-      user.photo = photo;
+        const photo = canvas.toDataURL('image/jpeg', 0.8);
 
-      if (Auth.saveUser(user)) {
-        avatarImg.src = photo;
-        Auth.renderNavbar();
-        showToast('Foto profil berhasil diperbarui!');
-      } else {
-        showToast('Foto gagal disimpan.');
+        user.photo = photo;
+
+        if (Auth.saveUser(user)) {
+
+          avatarImg.src = photo;
+
+          if (typeof Auth.renderNavbar === 'function') {
+            Auth.renderNavbar();
+          }
+
+          showToast('Foto profil berhasil diperbarui!');
+
+        } else {
+          showToast('Foto gagal disimpan.', true);
+        }
+
+      } catch (error) {
+        showToast('Foto gagal diproses.', true);
       }
 
       URL.revokeObjectURL(objectURL);
+      photoInput.value = '';
     };
 
     image.onerror = function () {
-      showToast('Foto tidak dapat dibuka.');
+      showToast('Foto tidak dapat dibuka.', true);
       URL.revokeObjectURL(objectURL);
+      photoInput.value = '';
     };
 
     image.src = objectURL;
   });
 
+  // Simpan perubahan profil
   form.addEventListener('submit', function (e) {
+
     e.preventDefault();
 
     const namaBaru = nama.value.trim();
@@ -120,23 +160,35 @@ document.addEventListener('DOMContentLoaded', function () {
     user.bio = bio.value.trim();
 
     if (Auth.saveUser(user)) {
-      Auth.renderNavbar();
+
+      if (typeof Auth.renderNavbar === 'function') {
+        Auth.renderNavbar();
+      }
+
       showToast('Profil berhasil diperbarui!');
+
     } else {
-      showToast('Perubahan gagal disimpan.');
+      showToast('Perubahan gagal disimpan.', true);
     }
   });
 
+  // Menghapus pesan error ketika mengetik
   nama.addEventListener('input', function () {
     namaError.textContent = '';
   });
 
+  // Logout
   logoutBtn.addEventListener('click', function () {
-    const yakin = confirm('Apakah kamu yakin ingin logout?');
+
+    const yakin = confirm(
+      'Apakah kamu yakin ingin keluar dari akun Pantai Kita?'
+    );
 
     if (!yakin) return;
 
     Auth.logout();
+
     window.location.replace('index.html');
   });
+
 });
