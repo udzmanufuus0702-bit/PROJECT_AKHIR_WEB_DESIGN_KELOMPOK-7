@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pesan Sekarang — Pantai Gunungkidul</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div id="toast-box" class="toast">
+    <span id="toast-msg" class="toast-text">Berhasil!</span>
+  </div>
+
+  <main class="page">
+
+    <div class="nav-row">
+      <a href="index.html" class="nav-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e7b74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        Kembali ke Beranda
+      </a>
+    </div>
+
+    <section aria-label="Form Pemesanan">
+      <form id="booking-form" class="form-card">
+
+        <h1 class="form-title">Pesan Sekarang</h1>
+
+        <div>
+          <label for="input-destinasi" class="field-label">Pilih Destinasi</label>
+          <select id="input-destinasi" class="pill-select">
+          </select>
+        </div>
+
+        <div>
+          <label for="input-tanggal" class="field-label">Tanggal Berkunjung</label>
+          <div class="date-wrap">
+            <input type="date" id="input-tanggal" required class="pill-input pill-date" />
+            <span class="date-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1e7b74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <circle cx="8" cy="14" r="1" fill="#1e7b74"></circle>
+                <circle cx="12" cy="14" r="1" fill="#1e7b74"></circle>
+                <circle cx="16" cy="14" r="1" fill="#1e7b74"></circle>
+                <circle cx="8" cy="18" r="1" fill="#1e7b74"></circle>
+                <circle cx="12" cy="18" r="1" fill="#1e7b74"></circle>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <label for="input-nama" class="field-label">Nama Pemesan</label>
+          <input type="text" id="input-nama" placeholder="Masukan nama pemesan" required class="pill-input" />
+        </div>
+
+        <div class="visitor-grid">
+          <div>
+            <label class="field-label">Dewasa <span id="hint-dewasa">(Rp 15rb)</span></label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" onclick="adjustVisitor('dewasa', -1)" aria-label="Kurangi Dewasa">-</button>
+              <span id="val-dewasa" class="stepper-value">2</span>
+              <button type="button" class="stepper-btn" onclick="adjustVisitor('dewasa', 1)" aria-label="Tambah Dewasa">+</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label">Anak-anak <span id="hint-anak">(Rp 15rb)</span></label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" onclick="adjustVisitor('anak', -1)" aria-label="Kurangi Anak-anak">-</button>
+              <span id="val-anak" class="stepper-value">1</span>
+              <button type="button" class="stepper-btn" onclick="adjustVisitor('anak', 1)" aria-label="Tambah Anak-anak">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quota-block">
+          <div class="quota-pill">
+            <span>Kuota Tersisa:</span>
+            <span id="form-quota-text" class="pop-bold">47 dari 50</span>
+          </div>
+          <div class="quota-meter">
+            <div class="quota-meta">
+              <span>Maksimal kuota: 50</span>
+              <span id="form-quota-range-label" class="quota-used">Dipesan: 3 • Sisa: 47</span>
+            </div>
+            <input type="range" id="quota-range-slider" class="quota-range" min="0" max="50" value="47" disabled
+              aria-label="Indikator sisa kuota 0 sampai 50" />
+          </div>
+        </div>
+
+        <div class="parking-block">
+          <span class="field-label">Parkir (Motor/Mobil)</span>
+          <div class="parking-grid">
+            <button type="button" id="btn-parkir-motor" class="parking-btn" onclick="setParking('motor')">
+              <span class="parking-name">Motor</span>
+              <span id="price-opt-motor" class="parking-price">Rp 3.000</span>
+            </button>
+            <button type="button" id="btn-parkir-mobil" class="parking-btn" onclick="setParking('mobil')">
+              <span class="parking-name">Mobil</span>
+              <span id="price-opt-mobil" class="parking-price">Rp 5.000</span>
+            </button>
+            <button type="button" id="btn-parkir-none" class="parking-btn" onclick="setParking('none')">
+              <span class="parking-name">Tanpa Parkir</span>
+              <span class="parking-price">Rp 0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pay-block">
+          <label for="input-ewallet" class="field-label">Metode Pembayaran (Hanya E-Wallet)</label>
+          <select id="input-ewallet" class="pill-select">
+            <option value="E-Wallet (QRIS)" selected>E-Wallet (QRIS)</option>
+            <option value="GoPay">GoPay</option>
+            <option value="OVO">OVO</option>
+            <option value="DANA">DANA</option>
+            <option value="ShopeePay">ShopeePay</option>
+          </select>
+        </div>
+
+        <div class="submit-wrap">
+          <button type="submit" class="submit-btn">Selesai dan Lakukan Pembayaran</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>
