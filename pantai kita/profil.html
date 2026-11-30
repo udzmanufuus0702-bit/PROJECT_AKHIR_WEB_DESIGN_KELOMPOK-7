@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pantai Kita - Profil Saya</title>
+
+  <!-- Font: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Gaya sama dengan login.html + tambahan khusus profil -->
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/profil.css">
+
+  <!-- Proteksi halaman: belum login -> otomatis ke login.html -->
+  <script src="js/login-status.js"></script>
+  <script>PantaiKitaAuth.requireLogin('login.html');</script>
+</head>
+
+<body class="login-page">
+
+  <a href="index.html" class="login-back">&lt; Kembali Ke Beranda</a>
+
+  <main class="login-wrap">
+    <section class="login-card" aria-labelledby="profil-judul">
+
+      <a href="index.html" class="login-logo" aria-label="Pantai Kita - Beranda">
+        <img src="image/logo.png" alt="Pantai Kita">
+      </a>
+
+      <h1 id="profil-judul">Profil Saya</h1>
+
+      <form id="profilForm" novalidate>
+
+        <!-- Foto profil -->
+        <div class="profil-photo">
+          <div class="profil-avatar">
+            <img id="avatarImg" src="" alt="Foto profil">
+          </div>
+          <button type="button" class="profil-camera" id="cameraBtn" aria-label="Ganti foto profil">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </button>
+          <input type="file" id="photoInput" accept="image/*" hidden>
+        </div>
+
+        <div class="login-field">
+          <label for="nama">Nama Lengkap</label>
+          <input type="text" id="nama" name="nama" placeholder="Masukkan Nama Lengkap" maxlength="50" autocomplete="name">
+          <p class="login-error" id="namaError" role="alert"></p>
+        </div>
+
+        <div class="login-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" readonly aria-readonly="true">
+        </div>
+
+        <div class="login-field">
+          <label for="bio">Bio Singkat</label>
+          <input type="text" id="bio" name="bio" placeholder="Penjelajah Pantai Nusantara" maxlength="80">
+        </div>
+
+        <button type="submit" class="login-submit">Simpan Perubahan</button>
+        <button type="button" class="login-outline" id="logoutBtn">Logout</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="profil-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/profil.js" defer></script>
+</body>
+</html>

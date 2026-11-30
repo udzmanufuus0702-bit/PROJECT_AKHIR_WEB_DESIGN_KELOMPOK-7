@@ -1,21 +1,26 @@
+/* login.js - Halaman Login Pantai Kita */
 document.addEventListener('DOMContentLoaded', () => {
+  const Auth = window.PantaiKitaAuth;
+  const HALAMAN_TUJUAN = 'index.html';
+
+  // Sudah login? Tidak perlu melihat halaman login lagi.
+  if (Auth.isLoggedIn()) {
+    window.location.replace(HALAMAN_TUJUAN);
+    return;
+  }
+
   const form = document.getElementById('loginForm');
   const email = document.getElementById('email');
   const password = document.getElementById('password');
   const toggle = document.getElementById('togglePassword');
-  const eyeOff = toggle.querySelector('.eye-off');
-  const eyeOn = toggle.querySelector('.eye-on');
   const emailError = document.getElementById('emailError');
   const passwordError = document.getElementById('passwordError');
-  const submitBtn = form.querySelector('.login-submit');
 
-  const HALAMAN_TUJUAN = 'index.html';
-
+  // Show / hide password
   toggle.addEventListener('click', () => {
     const show = password.type === 'password';
     password.type = show ? 'text' : 'password';
-    eyeOff.toggleAttribute('hidden', show);   
-    eyeOn.toggleAttribute('hidden', !show);   
+    // Pergantian ikon diatur CSS lewat aria-pressed (lihat .login-toggle di login.css)
     toggle.setAttribute('aria-pressed', String(show));
     toggle.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
     password.focus();
@@ -55,17 +60,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!okEmail) { email.focus(); return; }
     if (!okPass) { password.focus(); return; }
 
-    let info = document.getElementById('loginSuccess');
-    if (!info) {
-      info = document.createElement('p');
-      info.id = 'loginSuccess';
-      info.className = 'login-success';
-      info.setAttribute('role', 'status');
-      form.insertBefore(info, submitBtn);
+    // TODO: ganti dengan autentikasi ke server. Sekarang: simpan sesi ke localStorage.
+    // (Password sengaja TIDAK disimpan.)
+    if (!Auth.login(email.value)) {
+      setError(email, emailError, 'Penyimpanan browser tidak tersedia, login tidak dapat disimpan.');
+      return;
     }
-    info.textContent = 'Login berhasil! Mengalihkan ke beranda...';
-    submitBtn.disabled = true;
-
-    setTimeout(() => { window.location.href = HALAMAN_TUJUAN; }, 1000);
+    window.location.href = HALAMAN_TUJUAN;
   });
 });

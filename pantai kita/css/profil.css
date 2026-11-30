@@ -1,0 +1,56 @@
+/* ============================================================
+   profil.css - gaya khusus halaman profil (profil.html)
+   Dasar tampilan (card, input, tombol) memakai css/login.css,
+   jadi login.css harus dimuat lebih dulu.
+   ============================================================ */
+
+.profil-photo { position: relative; width: 90px; height: 90px; margin: 0 auto 22px; }
+.profil-avatar {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  border: 3px solid #245B60;
+  overflow: hidden;
+  background: #FFFFFF;
+  cursor: pointer;
+}
+.profil-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.profil-camera {
+  position: absolute; right: -6px; bottom: -2px;
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; border-radius: 50%;
+  border: 2px solid #B0ECEA; background: #245B60; color: #FFFFFF;
+  cursor: pointer; transition: background .2s, transform .2s;
+}
+.profil-camera svg { width: 16px; height: 16px; }
+.profil-camera:hover { background: #1a4448; transform: scale(1.08); }
+.profil-camera:focus-visible { outline: 3px solid rgba(36, 91, 96, .4); outline-offset: 2px; }
+
+.login-card input[readonly] { background: rgba(255, 255, 255, .6); cursor: not-allowed; }
+
+.profil-outline {
+  width: 100%; height: 46px; margin-top: 12px;
+  background: transparent; color: #245B60;
+  border: 2px solid #245B60; border-radius: 50px;
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: background .2s, color .2s, transform .1s;
+}
+.profil-outline:hover { background: #245B60; color: #FFFFFF; }
+.profil-outline:active { transform: scale(.98); }
+.profil-outline:focus-visible { outline: 3px solid rgba(36, 91, 96, .4); outline-offset: 2px; }
+
+.profil-toast {
+  position: fixed; left: 50%; top: 24px;
+  transform: translate(-50%, -20px);
+  max-width: calc(100% - 32px); padding: 12px 22px;
+  border-radius: 50px; background: #245B60; color: #FFFFFF;
+  font-size: 13px; font-weight: 600; text-align: center;
+  opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 10;
+}
+.profil-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.profil-toast.error { background: #B3261E; }
+
+.profil-warning {
+  margin: 0 0 16px; padding: 10px 14px; border-radius: 10px;
+  background: #fff; color: #B3261E; font-size: 13px; font-weight: 600;
+}
