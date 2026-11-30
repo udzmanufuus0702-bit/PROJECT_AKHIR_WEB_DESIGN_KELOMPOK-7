@@ -1,13 +1,7 @@
-/* =====================================================
-   style.css = GAYA BERSAMA (dipakai semua halaman)
-   isi: variabel warna, reset, navbar, footer
-   Gaya khusus tiap halaman ada di file css masing-masing.
-   ===================================================== */
-
 :root {
   --bg: #DAF6F6;
-  --teal: #19887F;      /* ellipse, judul, footer */
-  --dark: #245B60;      /* teks gelap, tombol login */
+  --teal: #19887F;      
+  --dark: #245B60;      
   --white: #FFFFFF;
 }
 
@@ -34,8 +28,6 @@ a:focus-visible, button:focus-visible {
   outline-offset: 3px;
 }
 
-
-/* ===================== NAVBAR ===================== */
 .navbar {
   background: var(--bg);
   display: flex;
@@ -87,14 +79,28 @@ a:focus-visible, button:focus-visible {
 }
 .btn-login:hover { background: var(--teal); }
 
-/* ===================== FOOTER ===================== */
 .footer {
   background: var(--teal);
   height: clamp(40px, 4vw, 56px);
   margin-top: auto;
 }
 
-/* ===================== RESPONSIVE (bersama) ===================== */
+html.is-logged-in .nav-right > .btn-login { display: none; }
+
+.nav-avatar {
+  flex-shrink: 0;
+  display: flex;
+  width: clamp(38px, 3.2vw, 46px);
+  height: clamp(38px, 3.2vw, 46px);
+  border-radius: 50%;
+  border: 2px solid var(--dark);
+  overflow: hidden;
+  background: #B0ECEA;
+  transition: box-shadow .2s, transform .2s;
+}
+.nav-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.nav-avatar:hover { box-shadow: 0 0 0 3px rgba(25, 136, 127, .35); transform: scale(1.05); }
+
 @media (max-width: 860px) {
   .navbar { flex-wrap: wrap; justify-content: center; }
   .nav-right { flex-wrap: wrap; justify-content: center; gap: 14px 22px; }
@@ -106,5 +112,5 @@ a:focus-visible, button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn-login { transition: none; }
+  .btn-login, .nav-avatar { transition: none; }
 }

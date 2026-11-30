@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiket Digital Pantai Kita — Pantai Gunungkidul</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/checkout.css" />
+</head>
+<body>
+
+  <div id="toast-box" class="toast no-print">
+    <span id="toast-msg" class="toast-text">Berhasil!</span>
+  </div>
+
+  <main class="page">
+
+    <div class="nav-row no-print">
+      <a href="index.html" class="nav-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e7b74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        Kembali ke Beranda
+      </a>
+      <a href="checkout.html" class="nav-btn">Pesan Lagi</a>
+    </div>
+
+    <section id="empty-state" class="empty-card is-hidden">
+      <h1 class="empty-title">Belum ada tiket</h1>
+      <p class="empty-text">Kamu belum melakukan pemesanan. Isi form pemesanan dulu untuk mendapatkan tiket.</p>
+      <a href="checkout.html" class="empty-btn">Ke Form Pemesanan</a>
+    </section>
+
+    <section id="e-ticket-section" class="ticket is-hidden" aria-label="Tiket Digital">
+
+      <div class="ticket-head">
+        <div>
+          <span class="ticket-badge">E-TICKET RESMI PANTAI KITA</span>
+          <h2 class="ticket-title">Tiket Digital</h2>
+        </div>
+        <div class="ticket-status">
+          <span class="status-dot"></span>
+          <span id="ticket-status-text">LUNAS</span>
+        </div>
+      </div>
+
+      <div class="ticket-box code-box">
+        <div>
+          <span class="muted-label">Kode Booking</span>
+          <strong id="ticket-booking-code" class="code-value">-</strong>
+        </div>
+        <button type="button" id="copy-code-btn" class="copy-btn no-print" onclick="copyBookingCode()">Salin</button>
+      </div>
+
+      <div class="ticket-box dest-box">
+        <div class="dest-head">
+          <div>
+            <span class="muted-label">Destinasi Wisata</span>
+            <h3 id="ticket-beach-name" class="dest-name">-</h3>
+          </div>
+          <span class="dest-tag">Pintu Masuk Utama</span>
+        </div>
+
+        <div class="hours">
+          <div>
+            <span class="hours-label">Senin – Jumat: </span>
+            <span id="ticket-jam-weekday" class="hours-value"></span>
+          </div>
+          <div>
+            <span class="hours-label">Sabtu – Minggu: </span>
+            <span id="ticket-jam-weekend" class="hours-value"></span>
+          </div>
+          <div>
+            <span class="hours-label">Libur Nasional: </span>
+            <span id="ticket-jam-holiday" class="hours-value"></span>
+          </div>
+        </div>
+
+        <div>
+          <span class="muted-label facility-label">Fasilitas Tersedia</span>
+          <div id="ticket-facilities" class="facility-list"></div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <span class="muted-label">Tanggal Berkunjung</span>
+          <p id="ticket-date" class="info-value">-</p>
+        </div>
+        <div class="info-box">
+          <span class="muted-label">Nama Pengunjung</span>
+          <p id="ticket-name" class="info-value truncate">-</p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <span class="muted-label">Kategori Pengunjung</span>
+          <p id="ticket-visitors" class="info-value">-</p>
+        </div>
+        <div class="info-box">
+          <span class="muted-label">Parkir &amp; Pembayaran</span>
+          <p id="ticket-parking-pay" class="info-value">-</p>
+        </div>
+      </div>
+    
+      <div>
+        <span class="price-title">Rincian Harga</span>
+        <div class="price-box">
+          <div class="price-row">
+            <span id="ticket-adult-label" class="price-label">Tiket Dewasa</span>
+            <span id="ticket-adult-val" class="price-val">-</span>
+          </div>
+          <div class="price-row">
+            <span id="ticket-child-label" class="price-label">Tiket Anak-anak</span>
+            <span id="ticket-child-val" class="price-val">-</span>
+          </div>
+          <div class="price-row">
+            <span id="ticket-parking-label" class="price-label">Biaya Parkir</span>
+            <span id="ticket-parking-val" class="price-val">-</span>
+          </div>
+          <hr class="price-divider" />
+          <div class="price-total">
+            <span>Total</span>
+            <span id="ticket-total-val">-</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket-perforation" aria-hidden="true">
+        <span class="ticket-notch left"></span>
+        <div class="ticket-dashed"></div>
+        <span class="ticket-notch right"></span>
+      </div>
+
+      <div class="qr-box">
+        <canvas id="qr-canvas" class="qr-canvas" width="96" height="96"></canvas>
+        <div class="qr-text">
+          <strong id="qr-gate-title" class="qr-title">Pos Retribusi</strong>
+          <p class="qr-desc">Tunjukkan QR Code ini kepada petugas loket masuk &amp; area parkir untuk pemindaian.</p>
+          <span id="ticket-quota-badge" class="quota-badge">Kuota Tersisa -</span>
+        </div>
+      </div>
+
+      <button type="button" class="print-btn no-print" onclick="window.print()">Simpan / Cetak Tiket</button>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/tiket.js"></script>
+</body>
+</html>

@@ -120,7 +120,10 @@ body.login-page *::after { box-sizing: border-box; }
 .login-toggle svg { width: 18px; height: 18px; }
 .login-toggle:hover { color: var(--login-primary-dark); }
 .login-toggle:focus-visible { outline: 2px solid var(--login-primary); outline-offset: -2px; }
-.login-toggle [hidden] { display: none; }
+.login-toggle .eye-off,
+.login-toggle .eye-on { display: none; }
+.login-toggle[aria-pressed="false"] .eye-off { display: block; }
+.login-toggle[aria-pressed="true"]  .eye-on  { display: block; }
 
 .login-error {
   margin: 4px 0 0;

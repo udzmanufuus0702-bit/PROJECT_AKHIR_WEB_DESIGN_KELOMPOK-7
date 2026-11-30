@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kode Pembayaran — Pantai Gunungkidul</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/checkout.css" />
+</head>
+<body>
+  <main class="page">
+
+    <section id="empty-state" class="empty-card is-hidden">
+      <h1 class="empty-title">Belum ada pemesanan</h1>
+      <p class="empty-text">Isi form pemesanan dulu untuk mendapatkan kode pembayaran.</p>
+      <a href="checkout.html" class="empty-btn">Ke Form Pemesanan</a>
+    </section>
+
+    <section id="pay-section" class="ticket is-hidden" aria-label="Kode Pembayaran">
+      <div class="ticket-head">
+        <div>
+          <span class="ticket-badge">PEMBAYARAN</span>
+          <h1 class="ticket-title">Kode Pembayaran</h1>
+        </div>
+        <div class="ticket-status">
+          <span class="status-dot"></span>
+          <span>MEMPROSES</span>
+        </div>
+      </div>
+
+      <div class="ticket-box code-box">
+        <div>
+          <span class="muted-label">Kode Pembayaran</span>
+          <strong id="pay-code" class="code-value pay-code-value">-</strong>
+        </div>
+        <button type="button" id="copy-code-btn" class="copy-btn" onclick="copyPayCode()">Salin</button>
+      </div>
+
+      <p class="pay-expire">Kode pembayaran akan hangus dalam 24 jam kemudian (<strong id="pay-expire-date">-</strong>).</p>
+
+      <div class="ticket-box pay-detail">
+        <div class="pay-row">
+          <span class="muted-label">Destinasi</span>
+          <span id="pay-beach" class="pay-value">-</span>
+        </div>
+        <div class="pay-row">
+          <span class="muted-label">Nama Pemesan</span>
+          <span id="pay-name" class="pay-value">-</span>
+        </div>
+        <div class="pay-row">
+          <span class="muted-label">Metode Pembayaran</span>
+          <span id="pay-method" class="pay-value">-</span>
+        </div>
+        <hr class="pay-divider" />
+        <div class="pay-total">
+          <span>Total Bayar</span>
+          <span id="pay-total">-</span>
+        </div>
+      </div>
+
+      <div class="pay-wait">
+        <span class="spinner" aria-hidden="true"></span>
+        <p class="pay-wait-text">Pembayaran diproses. Tiket muncul dalam <strong id="pay-count">3</strong> detik...</p>
+      </div>
+      <a href="tiket.html" class="skip-btn">Lihat Tiket Sekarang</a>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/bayar.js"></script>
+</body>
+</html>
