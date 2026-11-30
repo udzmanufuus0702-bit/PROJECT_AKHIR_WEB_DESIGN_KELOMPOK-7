@@ -1,0 +1,126 @@
+/* =====================================================
+   panduan.css = gaya khusus panduan.html
+   Dipakai bersama css/style.css
+   ===================================================== */
+
+.panduan-hero {
+  position: relative;
+  background: url("../image/panduan.png") center / cover no-repeat;
+  min-height: clamp(220px, 20vw, 300px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: clamp(20px, 2.4vw, 36px) clamp(20px, 5vw, 80px);
+}
+
+.panduan-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left,
+    rgba(25, 136, 127, .85) 0%,
+    rgba(25, 136, 127, .45) 40%,
+    rgba(25, 136, 127, 0) 75%);
+}
+
+.panduan-hero-title {
+  position: relative;
+  z-index: 1;
+  font-family: "Mali", cursive;
+  font-weight: 700;
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  line-height: 1.15;
+  color: var(--white);
+  text-align: right;
+}
+
+.panduan-section {
+  padding: clamp(18px, 2.4vw, 32px) clamp(16px, 4vw, 64px) clamp(24px, 3vw, 40px);
+}
+
+.panduan-box {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #B2EEE9;
+  border: 1px solid rgba(25, 136, 127, .35);
+  border-radius: 28px;
+  padding: clamp(18px, 2.4vw, 40px);
+}
+
+.panduan-heading {
+  font-family: "Mali", cursive;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+  color: var(--teal);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.panduan-intro {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: clamp(.9rem, 1.1vw, 1.05rem);
+  color: var(--dark);
+  line-height: 1.5;
+  margin-bottom: clamp(18px, 2vw, 28px);
+}
+
+.panduan-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2vw, 28px);
+}
+
+.panduan-item {
+  display: grid;
+  grid-template-columns: clamp(170px, 24%, 300px) 1fr;
+  gap: clamp(14px, 1.6vw, 24px);
+  align-items: start;
+}
+
+.panduan-photo {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.panduan-title {
+  font-family: "Mali", cursive;
+  font-weight: 700;
+  font-size: clamp(1.3rem, 1.8vw, 1.7rem);
+  color: var(--teal);
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.panduan-desc {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: clamp(.88rem, 1.05vw, 1rem);
+  line-height: 1.6;
+  color: var(--dark);
+}
+
+.panduan-tip { margin-top: 2px; }
+
+.panduan-copy {
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: clamp(.85rem, 1vw, .95rem);
+  color: var(--dark);
+  margin-top: clamp(24px, 3vw, 44px);
+}
+
+@media (max-width: 700px) {
+  .panduan-box { border-radius: 22px; }
+  .panduan-item { grid-template-columns: 36% 1fr; }
+}
+
+@media (max-width: 520px) {
+  .panduan-hero { justify-content: center; }
+  .panduan-hero-title { text-align: center; }
+  .panduan-item { grid-template-columns: 1fr; }
+  .panduan-photo { aspect-ratio: 16 / 10; }
+}
