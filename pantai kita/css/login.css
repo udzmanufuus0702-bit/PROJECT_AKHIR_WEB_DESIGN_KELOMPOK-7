@@ -333,3 +333,25 @@ body.login-page {
     transition: none !important;
   }
 }
+
+
+/* Hilangkan ikon mata bawaan browser Edge */
+.login-card input::-ms-reveal,
+.login-card input::-ms-clear {
+  display: none;
+}
+
+/* Pastikan hanya satu ikon custom yang tampil */
+.login-toggle .eye-off,
+.login-toggle .eye-on {
+  display: none;
+}
+
+.login-toggle[aria-pressed="false"] .eye-off {
+  display: block;
+}
+
+.login-toggle[aria-pressed="true"] .eye-on {
+  display: block;
+}
+
