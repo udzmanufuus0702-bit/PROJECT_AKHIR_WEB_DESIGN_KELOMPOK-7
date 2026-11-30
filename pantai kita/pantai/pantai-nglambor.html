@@ -2,262 +2,133 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Informasi wisata Pantai Nglambor, Gunungkidul melalui Pantai Kita.">
   <title>Pantai Nglambor - Pantai Kita</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Iosevka+Charon:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/pantai.css">
-
-  <style>
-    :root {
-      --beach-bg: #DAF6F6;
-      --beach-dark: #245B60;
-      --beach-teal: #19887F;
-      --beach-white: #FFFFFF;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      width: 100%;
-      min-width: 320px;
-      background: var(--beach-bg);
-      color: var(--beach-dark);
-      overflow-x: hidden;
-    }
-
-    .pk-navbar {
-      width: 100%;
-      min-height: 66px;
-      padding: 10px clamp(16px, 3vw, 48px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-      background: var(--beach-bg);
-      position: relative;
-      z-index: 5;
-    }
-    .pk-brand {
-      display: inline-flex;
-      align-items: center;
-      flex: 0 0 auto;
-    }
-    .pk-brand img {
-      display: block;
-      width: clamp(118px, 12vw, 160px);
-      max-height: 44px;
-      object-fit: contain;
-    }
-    .pk-nav-right {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: clamp(12px, 2vw, 28px);
-    }
-    .pk-search img {
-      width: 23px;
-      height: 23px;
-      object-fit: contain;
-      display: block;
-    }
-    .pk-nav-links {
-      display: flex;
-      align-items: center;
-      gap: clamp(12px, 1.8vw, 24px);
-      font-family: "Losevka Charon", sans-serif;
-      font-size: clamp(13px, 1.05vw, 16px);
-      font-weight: 500;
-    }
-    .pk-nav-links a {
-      color: var(--beach-dark);
-      text-decoration: none;
-      white-space: nowrap;
-      transition: color .2s ease;
-    }
-    .pk-nav-links a:hover { color: var(--beach-teal); }
-    .pk-login {
-      color: var(--beach-white) !important;
-      background: var(--beach-dark);
-      padding: 8px 20px;
-      border-radius: 999px;
-    }
-
-    .detail-hero {
-      background-image: url("image/pantai-nglambor.png");
-      min-height: clamp(270px, 30vw, 430px);
-      width: 100%;
-    }
-    .detail-hero-text { max-width: 100%; }
-    .detail-title { overflow-wrap: anywhere; }
-    .detail-layout {
-      width: 100%;
-      grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
-      gap: clamp(18px, 2.4vw, 36px);
-      padding-left: clamp(16px, 4vw, 64px);
-      padding-right: clamp(16px, 4vw, 64px);
-    }
-    .info-card { min-width: 0; }
-    .info-card ul, .info-card ol { overflow-wrap: break-word; }
-    .detail-right { min-height: 100%; }
-    .galeri-wrap { min-height: 420px; }
-    .galeri-box { overscroll-behavior: contain; }
-    .galeri-box img { display: block; }
-    .map-frame { background: #fff; }
-    .map-link { line-height: 1.6; }
-
-    @media (min-width: 1500px) {
-      .detail-layout { max-width: 1800px; margin: 0 auto; }
-    }
-    @media (max-width: 900px) {
-      .pk-navbar { flex-wrap: wrap; }
-      .pk-nav-right { flex: 1 1 auto; }
-      .detail-layout { grid-template-columns: 1fr; }
-      .galeri-wrap { min-height: 420px; height: 420px; }
-    }
-    @media (max-width: 600px) {
-      .pk-navbar { justify-content: center; gap: 10px; }
-      .pk-nav-right { width: 100%; justify-content: center; flex-wrap: wrap; }
-      .pk-nav-links { flex-wrap: wrap; justify-content: center; gap: 10px 16px; }
-      .detail-hero { min-height: 300px; }
-      .detail-layout { padding: 20px 14px 28px; }
-      .info-grid {
-        grid-template-columns: 1fr;
-        grid-template-areas: "jam" "harga" "fasilitas";
-      }
-      .notice-card { align-items: flex-start; }
-      .galeri-wrap { height: 390px; min-height: 390px; }
-    }
-    @media (max-width: 420px) {
-      .pk-nav-links { font-size: 12px; }
-      .pk-login { padding: 7px 15px; }
-      .detail-title { font-size: clamp(2rem, 9vw, 2.7rem); }
-    }
-  </style>
 </head>
 
 <body>
-  <header class="pk-navbar">
-    <a class="pk-brand" href="../index.html" aria-label="Pantai Kita - Beranda">
-      <img src="image/logo.png" alt="Pantai Kita">
+
+  <header class="navbar">
+    <a href="../index.html" class="logo" aria-label="Pantai Kita - Beranda">
+      <img src="../image/logo.png" alt="Pantai Kita">
     </a>
 
-    <div class="pk-nav-right">
-      <a class="pk-search" href="../destinasi.html" aria-label="Cari destinasi">
-        <img src="image/searchicon.png" alt="">
-      </a>
-      <nav class="pk-nav-links" aria-label="Navigasi utama">
-        <a href="../index.html">Beranda</a>
-        <a href="../panduan.html">Panduan</a>
-        <a href="../destinasi.html">Destinasi</a>
-        <a href="../tentang-kami.html">Tentang Kami</a>
-        <a class="pk-login" href="../login.html">Login</a>
-      </nav>
-    </div>
+    <nav class="nav-right" aria-label="Menu utama">
+      <button class="search-btn" type="button" aria-label="Cari">
+        <img src="../image/searchicon.png" alt="">
+      </button>
+      <ul class="nav-links">
+        <li><a href="../index.html">Beranda</a></li>
+        <li><a href="../panduan.html">Panduan</a></li>
+        <li><a href="../destinasi.html">Destinasi</a></li>
+        <li><a href="../tentang-kami.html">Tentang Kami</a></li>
+      </ul>
+      <a href="../login.html" class="btn-login">Login</a>
+    </nav>
   </header>
 
   <main>
-    <section class="detail-hero" aria-label="Foto utama Pantai Nglambor">
+    <section class="detail-hero" style="background-image: url('../image/pantai-nglambor.png');">
       <div class="detail-hero-text">
         <a class="detail-back" href="../destinasi.html">&lt; Kembali Ke Destinasi</a>
         <h1 class="detail-title">Pantai Nglambor</h1>
-        <p class="detail-loc">
-          <img src="image/whiteloc.png" alt="">
-          <span>Kapanewon Tepus, Gunungkidul</span>
+        <p class="detail-loc" style="max-width: min(440px, 80vw); margin-left: auto;">
+          <img src="../image/whiteloc.png" alt="">
+          Kapanewon Tepus, Kabupaten Gunungkidul
         </p>
         <a class="btn-checkout" href="../checkout.html?pantai=Pantai%20Nglambor">Check Out</a>
       </div>
     </section>
 
     <section class="detail-layout">
+
       <div class="detail-left">
+
         <div class="info-grid">
           <article class="info-card info-jam">
             <h2>Jam Operasional</h2>
             <ul>
-              <li>Senin–Jumat: 24 Jam (snorkeling 07.00–17.00 WIB).</li>
-              <li>Sabtu–Minggu: 24 Jam (snorkeling 07.00–17.00 WIB).</li>
-              <li>Hari libur nasional: 24 Jam (snorkeling 07.00–17.00 WIB).</li>
+              <li>Senin-Jumat: 24 Jam</li>
+              <li>Sabtu-Minggu: 24 Jam</li>
+              <li>Hari libur nasional: 24 Jam</li>
             </ul>
           </article>
 
           <article class="info-card info-harga">
             <h2>Harga Tiket</h2>
             <ul>
-              <li>Dewasa: Rp5.000/orang.</li>
-              <li>Anak-anak: Rp5.000/orang.</li>
-              <li>Parkir motor: Rp3.000.</li>
-              <li>Parkir mobil: Rp5.000.</li>
-              <li>Paket snorkeling dan jasa dokumentasi dapat dikenakan biaya tersendiri.</li>
+              <li>Dewasa: Rp5.000,00</li>
+              <li>Anak-anak: Rp5.000,00</li>
+              <li>Parkir Motor: Rp3.000,00</li>
+              <li>Parkir Mobil: Rp5.000,00</li>
             </ul>
           </article>
 
           <article class="info-card info-fasilitas">
             <h2>Fasilitas</h2>
-                        <ul>
-              <li>Toilet dan kamar bilas</li>
-              <li>Musala</li>
-              <li>Warung makan dan minuman</li>
-              <li>Penyewaan alat snorkeling</li>
-              <li>Pemandu snorkeling</li>
-              <li>Dokumentasi foto bawah air</li>
-              <li>Jasa ojek menuju pantai</li>
-              <li>Area parkir</li>
+            <ul>
+              <li>Toilet dan kamar bilas.</li>
+              <li>Musala.</li>
+              <li>Penyewaan alat snorkeling lengkap dengan pemandu &amp; dokumentasi foto bawah air.</li>
+              <li>Jasa ojek dari area parkir ke bibir pantai.</li>
+              <li>Area parkir.</li>
             </ul>
           </article>
         </div>
 
         <article class="info-card notice-card">
-          <img src="image/turtle.png" alt="Ikon penyu">
+          <img src="../image/turtle.png" alt="">
           <div>
             <h2>Jaga Kelestarian Pantai</h2>
             <ol>
-            <li>Jangan menginjak atau mengambil terumbu karang dan biota laut.</li>
-            <li>Gunakan perlengkapan snorkeling sesuai arahan pemandu.</li>
-            <li>Bawa kembali sampah dan jaga kebersihan area pantai.</li>
+              <li>Buanglah sampah pada tempatnya dan jaga kebersihan pantai.</li>
+              <li>Jangan merusak terumbu karang atau mengganggu hewan laut.</li>
+              <li>Patuhi batas aman berenang dan selalu utamakan keselamatan.</li>
             </ol>
           </div>
         </article>
 
-        <section class="map-section">
+        <div class="map-section">
           <h2 class="detail-heading">
-            <img src="image/maps.png" alt="">
-            Maps
+            <img src="../image/maps.png" alt="">
+            <span>Maps</span>
           </h2>
-          <iframe
-            class="map-frame"
-            title="Peta lokasi Pantai Nglambor"
-            src="https://www.google.com/maps?q=Pantai+Nglambor,+Tepus,+Gunungkidul,+Yogyakarta&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen>
-          </iframe>
-          <a class="map-link" href="https://maps.app.goo.gl/eQE1fmxfj1zhn8jq8?g_st=ac" target="_blank" rel="noopener noreferrer">
-            Buka lokasi Pantai Nglambor di Google Maps
-          </a>
-        </section>
+          <iframe class="map-frame"
+                  title="Peta lokasi Pantai Nglambor"
+                  src="https://www.google.com/maps?q=Pantai+Nglambor,+Tepus,+Gunungkidul&output=embed"
+                  loading="lazy"
+                  allowfullscreen
+                  referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <a class="map-link" href="https://maps.app.goo.gl/eQE1fmxfj1zhn8jq8?g_st=ac" target="_blank" rel="noopener">Buka di Google Maps</a>
+        </div>
       </div>
 
       <aside class="detail-right">
         <h2 class="detail-heading">
-          <img src="image/kamera.png" alt="">
-          Galeri
+          <img src="../image/kamera.png" alt="">
+          <span>Galeri</span>
         </h2>
         <div class="galeri-wrap">
-          <div class="galeri-box" aria-label="Galeri foto Pantai Nglambor">
-          <img src="image/nglambor1.jpg" alt="Galeri Pantai Nglambor 1" loading="lazy">
-          <img src="image/nglambor2.jpg" alt="Galeri Pantai Nglambor 2" loading="lazy">
-          <img src="image/nglambor3.jpg" alt="Galeri Pantai Nglambor 3" loading="lazy">
-          <img src="image/nglambor4.jpg" alt="Galeri Pantai Nglambor 4" loading="lazy">
+          <div class="galeri-box" tabindex="0" aria-label="Galeri foto Pantai Nglambor, bisa digulir">
+            <img src="../image/nglambor1.jpg" alt="Pantai Nglambor 1" loading="lazy">
+            <img src="../image/nglambor2.jpg" alt="Pantai Nglambor 2" loading="lazy">
+            <img src="../image/nglambor3.jpg" alt="Pantai Nglambor 3" loading="lazy">
+            <img src="../image/nglambor4.jpg" alt="Pantai Nglambor 4" loading="lazy">
           </div>
         </div>
       </aside>
+
     </section>
   </main>
+
+  <footer class="footer"></footer>
+
 </body>
 </html>
