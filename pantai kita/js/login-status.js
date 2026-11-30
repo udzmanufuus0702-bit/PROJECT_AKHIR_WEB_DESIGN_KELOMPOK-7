@@ -13,7 +13,6 @@
     '</svg>'
   );
 
-  // Mengambil semua akun terdaftar
   function getAccounts() {
     try {
       var raw = localStorage.getItem(USERS_KEY);
@@ -26,7 +25,6 @@
     }
   }
 
-  // Menyimpan daftar akun
   function saveAccounts(accounts) {
     try {
       localStorage.setItem(USERS_KEY, JSON.stringify(accounts));
@@ -36,7 +34,6 @@
     }
   }
 
-  // Mengambil pengguna yang sedang login
   function getUser() {
     try {
       var raw = localStorage.getItem(KEY);
@@ -51,7 +48,6 @@
     }
   }
 
-  // Menyimpan sesi dan memperbarui data profil akun
   function saveUser(user) {
     try {
       localStorage.setItem(KEY, JSON.stringify(user));
@@ -90,7 +86,6 @@
       .join(' ');
   }
 
-  // Mendaftarkan akun baru
   function register(name, email, password) {
     name = String(name).trim();
     email = String(email).trim().toLowerCase();
@@ -133,7 +128,6 @@
     };
   }
 
-  // Login menggunakan email dan password terdaftar
   function login(email, password) {
     email = String(email).trim().toLowerCase();
 
@@ -171,14 +165,12 @@
     };
   }
 
-  // Logout
   function logout() {
     try {
       localStorage.removeItem(KEY);
     } catch (e) {}
   }
 
-  // Memastikan pengguna sudah login
   function requireLogin(redirectTo) {
     if (!isLoggedIn()) {
       window.location.replace(redirectTo || 'login.html');
@@ -188,14 +180,12 @@
     return true;
   }
 
-  // Avatar default
   function avatarFor(user) {
     return user && user.photo
       ? user.photo
       : DEFAULT_AVATAR;
   }
 
-  // Menampilkan avatar pada navbar
   function renderNavbar() {
     var user = getUser();
 
@@ -263,7 +253,6 @@
     }
   });
 
-  // API Pantai Kita
   window.PantaiKitaAuth = {
     KEY: KEY,
     USERS_KEY: USERS_KEY,

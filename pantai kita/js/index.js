@@ -1,4 +1,3 @@
-// Slider hero beranda
 (function () {
   const hero = document.querySelector('.hero');
   if (!hero) return;
@@ -14,7 +13,6 @@
   let current = 0;
   let timer = null;
 
-  // buat titik navigasi sesuai jumlah slide
   const dots = slides.map(function (_, i) {
     const dot = document.createElement('button');
     dot.type = 'button';
@@ -34,7 +32,7 @@
       slide.setAttribute('aria-hidden', on ? 'false' : 'true');
       slide.setAttribute('aria-label', (k + 1) + ' dari ' + total);
     });
-    // slide bertanda data-overlay -> background hero ditutup warna #245B60 semi transparan
+
     hero.classList.toggle('has-overlay', slides[current].hasAttribute('data-overlay'));
     dots.forEach(function (dot, k) {
       const on = k === current;
@@ -54,7 +52,6 @@
   prevBtn.addEventListener('click', function () { goTo(current - 1); restart(); });
   nextBtn.addEventListener('click', function () { goTo(current + 1); restart(); });
 
-  // berhenti sementara saat kursor di atas slider atau tombol difokuskan
   hero.addEventListener('mouseenter', stop);
   hero.addEventListener('mouseleave', start);
   hero.addEventListener('focusin', stop);

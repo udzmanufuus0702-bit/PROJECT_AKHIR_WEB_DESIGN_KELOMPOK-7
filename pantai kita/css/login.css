@@ -1,4 +1,3 @@
-
 :root {
   --page-bg: #eef9f8;
   --mint-card: #a7ece6;
@@ -14,7 +13,6 @@
   --error: #B3261E;
 }
 
-/* Dasar halaman */
 *,
 *::before,
 *::after {
@@ -34,7 +32,6 @@ body.login-page {
   overflow-x: hidden;
 }
 
-/* Kembali ke Beranda */
 .login-back {
   position: absolute;
   top: 28px;
@@ -53,7 +50,6 @@ body.login-page {
   color: var(--teal-hover);
 }
 
-/* Pembungkus */
 .login-wrap {
   min-height: calc(100vh - 56px);
 
@@ -64,7 +60,6 @@ body.login-page {
   padding: 35px 16px;
 }
 
-/* Card Login */
 .login-card {
   width: 100%;
   max-width: 512px;
@@ -78,7 +73,6 @@ body.login-page {
   box-shadow: 0 12px 30px rgba(30, 123, 116, 0.07);
 }
 
-/* Logo */
 .login-logo {
   display: flex;
   justify-content: center;
@@ -91,7 +85,6 @@ body.login-page {
   object-fit: contain;
 }
 
-/* Judul */
 .login-card h1 {
   margin-bottom: 28px;
 
@@ -102,12 +95,10 @@ body.login-page {
   text-align: center;
 }
 
-/* Form */
 .login-field {
   margin-bottom: 18px;
 }
 
-/* Label */
 .login-card label {
   display: block;
   margin-bottom: 8px;
@@ -118,7 +109,6 @@ body.login-page {
   font-weight: 700;
 }
 
-/* Input */
 .login-card input {
   display: block;
   width: 100%;
@@ -155,7 +145,6 @@ body.login-page {
   border-color: var(--error);
 }
 
-/* Input Password */
 .login-input-wrap {
   position: relative;
 }
@@ -164,7 +153,6 @@ body.login-page {
   padding-right: 50px;
 }
 
-/* Tombol tampilkan password */
 .login-toggle {
   position: absolute;
   top: 0;
@@ -202,7 +190,6 @@ body.login-page {
   display: block;
 }
 
-/* Pesan Error */
 .login-error {
   margin: 4px 0 0;
   color: var(--error);
@@ -210,7 +197,6 @@ body.login-page {
   line-height: 16px;
 }
 
-/* Sign In */
 .login-signin {
   margin-top: 22px;
   margin-bottom: 20px;
@@ -236,7 +222,6 @@ body.login-page {
   text-decoration: underline;
 }
 
-/* Tombol Login */
 .login-submit {
   display: block;
   width: 100%;
@@ -270,7 +255,6 @@ body.login-page {
   cursor: default;
 }
 
-/* Responsif Tablet dan HP */
 @media (max-width: 600px) {
 
   body.login-page {
@@ -327,21 +311,17 @@ body.login-page {
   }
 }
 
-/* Mengurangi animasi jika diperlukan */
 @media (prefers-reduced-motion: reduce) {
   body.login-page * {
     transition: none !important;
   }
 }
 
-
-/* Hilangkan ikon mata bawaan browser Edge */
 .login-card input::-ms-reveal,
 .login-card input::-ms-clear {
   display: none;
 }
 
-/* Pastikan hanya satu ikon custom yang tampil */
 .login-toggle .eye-off,
 .login-toggle .eye-on {
   display: none;

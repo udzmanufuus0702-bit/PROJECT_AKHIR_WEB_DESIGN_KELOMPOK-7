@@ -1,4 +1,3 @@
-/* ===================== DETAIL PANTAI (pantai-*.html) ===================== */
 .detail-hero {
   position: relative;
   background-position: center;
@@ -128,7 +127,6 @@
 .notice-card > img { width: clamp(48px, 5vw, 72px); height: auto; flex-shrink: 0; }
 .notice-card h2 { text-align: left; }
 
-/* Fasilitas: huruf lebih besar dan isi dibagi rata supaya memenuhi kotak */
 .info-fasilitas { display: flex; flex-direction: column; }
 .info-fasilitas h2 { font-size: clamp(1.4rem, 2vw, 1.9rem); margin-bottom: 10px; }
 .info-fasilitas ul {
@@ -141,7 +139,6 @@
 }
 .info-fasilitas li { margin-bottom: 0; }
 
-/* Jaga Kelestarian Pantai: huruf dan ikon lebih besar */
 .notice-card > img { width: clamp(64px, 6.5vw, 100px); }
 .notice-card h2 { font-size: clamp(1.5rem, 2.2vw, 2.1rem); margin-bottom: 10px; }
 .notice-card ol {
@@ -182,7 +179,6 @@
 }
 .map-link:hover { color: var(--teal); }
 
-/* Galeri: tinggi mengikuti kolom kiri, isinya bisa di-scroll */
 .detail-right { display: flex; flex-direction: column; min-width: 0; }
 
 .galeri-wrap {

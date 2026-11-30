@@ -1,8 +1,3 @@
-/* =====================================================
-   panduan.css = gaya khusus panduan.html
-   Dipakai bersama css/style.css
-   ===================================================== */
-
 .panduan-hero {
   position: relative;
   background: url("../image/panduan.png") center / cover no-repeat;

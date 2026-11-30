@@ -1,8 +1,3 @@
-
-/* =========================
-   FOTO PROFIL
-========================= */
-
 .profil-photo {
   position: relative;
   width: 104px;
@@ -10,7 +5,6 @@
   margin: 0 auto 6px;
 }
 
-/* Lingkaran avatar */
 .profil-avatar {
   display: block;
   width: 104px;
@@ -44,7 +38,6 @@
   border-radius: 50%;
 }
 
-/* Ikon kamera */
 .profil-camera {
   position: absolute;
   right: -3px;
@@ -82,7 +75,6 @@
   outline-offset: 2px;
 }
 
-/* Petunjuk foto */
 .profil-photo-hint {
   margin: 0 0 24px;
   text-align: center;
@@ -91,17 +83,12 @@
   font-weight: 500;
 }
 
-/* Email readonly */
 .login-card input[readonly] {
   background: #f1f8f7;
   border-color: #d3eae7;
   color: var(--teal-muted, #4e918b);
   cursor: not-allowed;
 }
-
-/* =========================
-   TOMBOL LOGOUT
-========================= */
 
 .profil-logout {
   display: flex;
@@ -147,10 +134,6 @@
   outline-offset: 3px;
 }
 
-/* =========================
-   TOAST NOTIFICATION
-========================= */
-
 .profil-toast {
   position: fixed;
   left: 50%;
@@ -188,7 +171,6 @@
   background: #b3261e;
 }
 
-/* Pesan peringatan */
 .profil-warning {
   margin-bottom: 16px;
   padding: 10px 14px;
@@ -200,10 +182,6 @@
   font-size: 13px;
   font-weight: 600;
 }
-
-/* =========================
-   RESPONSIVE
-========================= */
 
 @media (max-width: 600px) {
   .profil-photo {
@@ -245,7 +223,6 @@
   }
 }
 
-/* Sembunyikan input file bawaan browser */
 #photoInput {
   display: none !important;
   width: 0 !important;

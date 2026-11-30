@@ -1,7 +1,6 @@
 /* di atas hero (warna teal) outline dibuat putih supaya kelihatan */
 .hero-arrow:focus-visible, .hero-dot:focus-visible { outline-color: var(--white); }
 
-/* ===================== HERO ===================== */
 .hero {
   position: relative;
   background: url("../image/beranda.jpeg") center left / cover no-repeat;
@@ -27,7 +26,6 @@
   transition: opacity .7s ease;
 }
 
-/* Overlay #245B60 semi transparan (muncul di slide yang punya atribut data-overlay) */
 .hero::after {
   content: "";
   position: absolute;
@@ -75,7 +73,6 @@
   text-shadow: 0 1px 6px rgba(0, 0, 0, .25);
 }
 
-/* ---- Slider hero ---- */
 .hero-slides {
   position: relative;
   z-index: 1;
@@ -143,7 +140,6 @@
 }
 .hero-dot.active { width: 28px; background: var(--white); }
 
-/* ---- Slide tips ---- */
 .slide-tips { justify-content: center; }
 
 .hero-text-tips {
@@ -168,14 +164,12 @@
   text-shadow: 0 1px 6px rgba(0, 0, 0, .25);
 }
 
-/* ===================== DESTINASI POPULER ===================== */
 .destinasi {
   position: relative;
   overflow: hidden;
   padding: clamp(36px, 5vw, 64px) clamp(20px, 4vw, 60px) clamp(28px, 3vw, 44px);
 }
 
-/* Hiasan ellipse di pinggir */
 .ellipse {
   position: absolute;
   background: var(--teal);
@@ -297,7 +291,6 @@
 }
 .more a:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 4px; }
 
-/* ===================== RESPONSIVE (beranda) ===================== */
 @media (max-width: 860px) {
   .hero::before {
     background: linear-gradient(to left,

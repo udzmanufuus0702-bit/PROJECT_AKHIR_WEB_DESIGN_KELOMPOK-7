@@ -8,7 +8,6 @@ document.addEventListener('DOMContentLoaded', function () {
     return;
   }
 
-  // Jika sudah login, kembali ke beranda
   if (Auth.isLoggedIn()) {
     window.location.replace('index.html');
     return;
@@ -138,7 +137,6 @@ document.addEventListener('DOMContentLoaded', function () {
   setupToggle('togglePassword', password);
   setupToggle('toggleConfirmPassword', confirmPassword);
 
-  // Validasi saat mengetik
   nama.addEventListener('input', validateNama);
   email.addEventListener('input', validateEmail);
   password.addEventListener('input', function () {
@@ -151,7 +149,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   confirmPassword.addEventListener('input', validateConfirm);
 
-  // Proses pendaftaran
   form.addEventListener('submit', function (e) {
     e.preventDefault();
 
@@ -180,7 +177,6 @@ document.addEventListener('DOMContentLoaded', function () {
       return;
     }
 
-    // Menyimpan akun baru
     const result = Auth.register(
       nama.value,
       email.value,

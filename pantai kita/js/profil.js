@@ -21,14 +21,12 @@ document.addEventListener('DOMContentLoaded', function () {
   const namaError = document.getElementById('namaError');
   const toast = document.getElementById('toast');
 
-  // Mengisi data profil
   nama.value = user.name || '';
   email.value = user.email || '';
   bio.value = user.bio || '';
 
   avatarImg.src = Auth.avatarFor(user);
 
-  // Notifikasi
   let toastTimer;
 
   function showToast(message, isError = false) {
@@ -43,7 +41,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }, 2500);
   }
 
-  // Membuka file explorer
   function openPhotoPicker() {
     photoInput.click();
   }
@@ -51,7 +48,6 @@ document.addEventListener('DOMContentLoaded', function () {
   cameraBtn.addEventListener('click', openPhotoPicker);
   avatarBtn.addEventListener('click', openPhotoPicker);
 
-  // Memilih dan memproses foto
   photoInput.addEventListener('change', function () {
 
     const file = photoInput.files[0];
@@ -141,7 +137,6 @@ document.addEventListener('DOMContentLoaded', function () {
     image.src = objectURL;
   });
 
-  // Simpan perubahan profil
   form.addEventListener('submit', function (e) {
 
     e.preventDefault();
@@ -172,12 +167,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // Menghapus pesan error ketika mengetik
   nama.addEventListener('input', function () {
     namaError.textContent = '';
   });
 
-  // Logout
   logoutBtn.addEventListener('click', function () {
 
     const yakin = confirm(
