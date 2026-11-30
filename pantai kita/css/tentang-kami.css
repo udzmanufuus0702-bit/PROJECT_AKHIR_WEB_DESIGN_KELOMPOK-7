@@ -83,11 +83,18 @@
   line-height: 1.9;
 }
 
+.tk-contact {
+  padding-top: clamp(20px, 3vw, 28px);
+  padding-bottom: clamp(28px, 5vw, 48px);
+}
+
 .tk-contact h2 {
-  margin: 0 0 24px;
+  margin: 0 0 10px;
   text-align: center;
+  font-family: "Mali", "Poppins", sans-serif;
   font-weight: 700;
-  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  letter-spacing: .5px;
 }
 
 .tk-contact-list {
@@ -95,9 +102,12 @@
   width: fit-content;
   max-width: 100%;
   display: grid;
-  grid-template-columns: auto auto 1fr;
-  row-gap: 16px;
-  column-gap: 12px;
+  grid-template-columns: auto auto;
+  row-gap: 4px;
+  column-gap: 4px;
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 .tk-contact-row { display: contents; }
@@ -105,18 +115,13 @@
 .tk-contact-row dt {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-weight: 700;
-  font-size: 1.05rem;
-}
-
-.tk-contact-row dt::after {
-  content: "";
+  gap: 8px;
+  font-weight: 600;
 }
 
 .tk-contact-row dt svg {
-  width: 28px;
-  height: 28px;
+  width: 16px;
+  height: 16px;
   color: var(--tk-primary);
   flex-shrink: 0;
 }
@@ -125,15 +130,13 @@
   margin: 0;
   display: flex;
   align-items: center;
-  font-weight: 500;
-  font-size: 1.05rem;
+  font-weight: 600;
   word-break: break-word;
 }
 
 .tk-contact-row dd::before {
   content: ":";
-  font-weight: 700;
-  margin-right: 12px;
+  margin-right: 6px;
 }
 
 .tk-contact-row dd a {
@@ -173,12 +176,5 @@
   .tk-hero { height: 200px; }
   .tk-hero-icon { width: 42px; height: 42px; }
 
-  .tk-contact-list {
-    grid-template-columns: 1fr;
-    row-gap: 4px;
-  }
-  .tk-contact-row dd {
-    margin: 0 0 12px 40px;
-  }
-  .tk-contact-row dd::before { content: none; }
+  .tk-contact-list { font-size: .85rem; }
 }
