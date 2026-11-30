@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pantai Kita - Tentang Kami</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Lora:wght@500;600&family=Mali:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tentang-kami.css">
+  <script src="js/login-status.js"></script>
+</head>
+
+<body class="page-tentang">
+
+  <header class="navbar">
+    <a href="index.html" class="logo" aria-label="Pantai Kita - Beranda">
+      <img src="image/logo.png" alt="Pantai Kita">
+    </a>
+
+    <nav class="nav-right" aria-label="Menu utama">
+      <button class="search-btn" type="button" aria-label="Cari">
+        <img src="image/searchicon.png" alt="">
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="panduan.html">Panduan</a></li>
+        <li><a href="destinasi.html">Destinasi</a></li>
+        <li><a href="tentang-kami.html" class="active" aria-current="page">Tentang Kami</a></li>
+      </ul>
+      <a href="login.html" class="btn-login">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="tk-hero" aria-labelledby="tk-title">
+      <div class="tk-hero-content">
+        <svg class="tk-hero-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M8 14c8-3 16-3 24 2v38c-8-5-16-5-24-2z" fill="#FFFFFF"/>
+          <path d="M56 14c-8-3-16-3-24 2v38c8-5 16-5 24-2z" fill="#FFFFFF" opacity=".85"/>
+          <path d="M44 26c-1.6-1.8-4.4-1.8-6 .2-1.6-2-4.4-2-6-.2-1.7 1.9-1.4 4.8.6 6.6L38 38l5.4-5.4c2-1.8 2.3-4.7.6-6.6z" fill="#245B60"/>
+        </svg>
+        <h1 id="tk-title">Tentang Kami</h1>
+      </div>
+    </section>
+
+    <div class="tk-container">
+      <section class="tk-card tk-about" aria-label="Deskripsi website">
+        <p>
+          Pantai Kita merupakan website yang bertujuan untuk membantu wisatawan menjelajahi pantai dengan
+          lebih nyaman, aman, dan bertanggung jawab. Melalui website ini, pengunjung dapat memperoleh
+          informasi mengenai berbagai pantai sehingga jumlah wisatawan dapat lebih merata dan tidak
+          menumpuk di satu lokasi. Hal ini juga dapat membantu mengurangi penumpukan sampah, menjaga
+          kelestarian ekosistem pantai, serta mempermudah proses evakuasi apabila terjadi situasi darurat
+          karena jumlah pengunjung di suatu pantai lebih terkendali. Dengan demikian, pengunjung dapat
+          menikmati keindahan pantai dengan tetap memperhatikan kebersihan, kelestarian alam, dan
+          keselamatan bersama.
+        </p>
+      </section>
+
+      <section class="tk-card tk-contact" aria-labelledby="tk-contact-title">
+        <h2 id="tk-contact-title">Silahkan Hubungi</h2>
+        <dl class="tk-contact-list">
+          <div class="tk-contact-row">
+            <dt>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>Instagram</span>
+            </dt>
+            <dd><a href="https://instagram.com/pantaikita_id" target="_blank" rel="noopener">@pantaikita_id</a></dd>
+          </div>
+          <div class="tk-contact-row">
+            <dt>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </dt>
+            <dd><a href="https://wa.me/1234567890" target="_blank" rel="noopener">+1234567890</a></dd>
+          </div>
+          <div class="tk-contact-row">
+            <dt>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>
+              </svg>
+              <span>Email</span>
+            </dt>
+            <dd><a href="mailto:pantai_kita7@gmail.com">pantai_kita7@gmail.com</a></dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </main>
+
+  <footer class="tk-footer">
+    <img class="tk-footer-logo" src="image/logo.png" alt="Pantai Kita">
+    <p class="tk-copyright">&copy; 2026 Pantai Kita. All rights reserved.</p>
+    <div class="tk-footer-bar" aria-hidden="true"></div>
+  </footer>
+
+</body>
+</html>
