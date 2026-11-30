@@ -62,19 +62,4 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     window.location.href = HALAMAN_TUJUAN;
   });
-
-// Login dengan Instagram
-const instagramLogin = document.getElementById('instagramLogin');
-
-instagramLogin?.addEventListener('click', function () {
-  alert('Login Instagram belum tersedia. Fitur ini memerlukan integrasi Meta OAuth.');
-});
-
-
-// Login dengan Google
-const googleLogin = document.getElementById('googleLogin');
-
-googleLogin?.addEventListener('click', function () {
-  alert('Login Google belum tersedia. Fitur ini memerlukan integrasi Google OAuth.');
-});
 });

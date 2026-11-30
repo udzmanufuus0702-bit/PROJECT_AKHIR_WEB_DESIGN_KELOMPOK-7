@@ -1,156 +1,192 @@
 
 :root {
-  --login-bg: #DAF6F6;
-  --login-card: #B0ECEA;
-  --login-primary: #245B60;
-  --login-primary-dark: #1a4448;
-  --login-white: #FFFFFF;
-  --login-link: #0066CC;
-  --login-placeholder: #7FAFAD;
-  --login-error: #B3261E;
+  --page-bg: #eef9f8;
+  --mint-card: #a7ece6;
+  --mint-soft: #e5faf8;
+  --mint-pill: #e0f5f3;
+  --mint-border: #9cdad5;
+
+  --teal-main: #1e7b74;
+  --teal-hover: #16625c;
+  --teal-muted: #4e918b;
+
+  --white: #ffffff;
+  --error: #B3261E;
 }
 
 /* Dasar halaman */
-body.login-page {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
   margin: 0;
-  min-height: 100vh;
-  font-family: 'Poppins', sans-serif;
-  background: var(--login-bg);
-  color: var(--login-primary);
+  padding: 0;
 }
 
-body.login-page *,
-body.login-page *::before,
-body.login-page *::after {
-  box-sizing: border-box;
+body.login-page {
+  min-height: 100vh;
+  padding: 28px 16px;
+  background: var(--page-bg);
+  color: var(--teal-main);
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
 }
 
 /* Kembali ke Beranda */
 .login-back {
   position: absolute;
-  top: 35px;
-  left: 50px;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--login-primary);
+  top: 28px;
+  left: 32px;
+
+  display: inline-flex;
+  align-items: center;
+
+  color: var(--teal-main);
+  font-size: 14px;
+  font-weight: 700;
   text-decoration: none;
 }
 
 .login-back:hover {
-  opacity: .7;
+  color: var(--teal-hover);
 }
 
 /* Pembungkus */
 .login-wrap {
-  min-height: 100vh;
+  min-height: calc(100vh - 56px);
+
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 40px 20px;
+
+  padding: 35px 16px;
 }
 
-/* Card */
+/* Card Login */
 .login-card {
   width: 100%;
-  max-width: 568px;
-  background: var(--login-card);
-  border-radius: 48px;
-  padding: 54px;
-  box-shadow: 0 15px 40px rgba(36, 91, 96, .08);
+  max-width: 512px;
+
+  padding: 32px;
+
+  background: var(--white);
+  border: 1.5px solid var(--mint-border);
+  border-radius: 28px;
+
+  box-shadow: 0 12px 30px rgba(30, 123, 116, 0.07);
 }
 
 /* Logo */
 .login-logo {
   display: flex;
   justify-content: center;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .login-logo img {
   width: auto;
-  height: 44px;
+  height: 40px;
   object-fit: contain;
 }
 
 /* Judul */
 .login-card h1 {
-  margin: 0 0 40px;
-  text-align: center;
-  font-size: 36px;
+  margin-bottom: 28px;
+
+  color: var(--teal-main);
+  font-size: 24px;
+  line-height: 1.25;
   font-weight: 700;
-  color: var(--login-primary);
+  text-align: center;
 }
 
 /* Form */
 .login-field {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
+/* Label */
 .login-card label {
   display: block;
   margin-bottom: 8px;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--login-primary);
+
+  color: var(--teal-main);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
 }
 
 /* Input */
 .login-card input {
+  display: block;
   width: 100%;
-  height: 55px;
-  padding: 0 20px;
-  background: var(--login-white);
-  border: 1px solid transparent;
-  border-radius: 6px;
-  outline: none;
+  height: 46px;
+
+  padding: 12px 18px;
+
+  background: var(--mint-pill);
+  border: 1.5px solid var(--mint-border);
+  border-radius: 9999px;
+
+  color: var(--teal-main);
   font-family: inherit;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--login-primary);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+
+  outline: none;
 }
 
 .login-card input::placeholder {
-  color: var(--login-placeholder);
-  font-weight: 600;
+  color: var(--teal-muted);
+  font-weight: 400;
+  opacity: 1;
 }
 
 .login-card input:focus {
-  border-color: var(--login-primary);
-  box-shadow: 0 0 0 3px rgba(36, 91, 96, .12);
+  border-color: var(--teal-main);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(30, 123, 116, 0.10);
 }
 
 .login-card input.invalid {
-  border-color: var(--login-error);
+  border-color: var(--error);
 }
 
-/* Toggle password */
+/* Input Password */
 .login-input-wrap {
   position: relative;
 }
 
 .login-input-wrap input {
-  padding-right: 55px;
+  padding-right: 50px;
 }
 
+/* Tombol tampilkan password */
 .login-toggle {
   position: absolute;
   top: 0;
   right: 0;
-  width: 50px;
-  height: 55px;
+
+  width: 46px;
+  height: 46px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
+
   border: none;
   background: transparent;
-  color: var(--login-primary);
+  color: var(--teal-main);
+
   cursor: pointer;
 }
 
 .login-toggle svg {
-  width: 24px;
-  height: 24px;
+  width: 21px;
+  height: 21px;
 }
 
 .login-toggle .eye-off,
@@ -166,72 +202,33 @@ body.login-page *::after {
   display: block;
 }
 
-/* Error */
+/* Pesan Error */
 .login-error {
   margin: 4px 0 0;
+  color: var(--error);
   font-size: 12px;
-  color: var(--login-error);
-}
-
-/* Metode lainnya */
-.login-other {
-  margin-top: 26px;
-  margin-bottom: 22px;
-}
-
-.login-small {
-  display: block;
-  margin-bottom: 14px;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-/* Ikon sosial media */
-.login-social {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 24px;
-  margin-top: 14px;
-}
-
-.login-social-btn {
-  width: 48px;
-  height: 48px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: var(--login-primary);
-  text-decoration: none;
-  transition: transform .2s;
-}
-
-.login-social-btn svg {
-  width: 40px;
-  height: 40px;
-}
-
-.login-social-btn:hover {
-  transform: translateY(-3px);
+  line-height: 16px;
 }
 
 /* Sign In */
 .login-signin {
-  margin-top: 16px;
-  margin-bottom: 26px;
+  margin-top: 22px;
+  margin-bottom: 20px;
 }
 
 .login-signin span {
   display: block;
-  margin-bottom: 6px;
-  font-size: 16px;
+  margin-bottom: 4px;
+
+  color: var(--teal-main);
+  font-size: 14px;
   font-weight: 600;
 }
 
 .login-signin-link {
-  font-size: 16px;
+  color: #0066CC;
+  font-size: 14px;
   font-weight: 700;
-  color: var(--login-link);
   text-decoration: none;
 }
 
@@ -241,80 +238,96 @@ body.login-page *::after {
 
 /* Tombol Login */
 .login-submit {
+  display: block;
   width: 100%;
-  height: 62px;
+
+  padding: 12px 24px;
+
+  background: #87cec9;
   border: none;
-  border-radius: 50px;
-  background: var(--login-primary);
-  color: var(--login-white);
+  border-radius: 9999px;
+
+  color: var(--teal-main);
   font-family: inherit;
-  font-size: 18px;
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 700;
+
   cursor: pointer;
-  transition: background .2s, transform .1s;
+  transition: all 0.15s ease;
 }
 
 .login-submit:hover {
-  background: var(--login-primary-dark);
+  background: #73bfb9;
 }
 
 .login-submit:active {
-  transform: scale(.98);
+  transform: scale(0.99);
 }
 
 .login-submit:disabled {
-  opacity: .7;
+  opacity: 0.7;
   cursor: default;
 }
 
-/* Responsif tablet dan HP */
+/* Responsif Tablet dan HP */
 @media (max-width: 600px) {
+
+  body.login-page {
+    padding: 24px 16px;
+  }
+
   .login-back {
-    top: 22px;
+    top: 18px;
     left: 20px;
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .login-wrap {
-    padding: 85px 16px 30px;
+    min-height: 100vh;
+    padding: 65px 0 20px;
   }
 
   .login-card {
-    max-width: 460px;
-    padding: 35px 25px;
-    border-radius: 30px;
+    max-width: 420px;
+    padding: 26px 22px;
+    border-radius: 24px;
+  }
+
+  .login-logo img {
+    height: 36px;
   }
 
   .login-card h1 {
-    font-size: 27px;
-    margin-bottom: 32px;
+    font-size: 22px;
+    margin-bottom: 24px;
   }
 
-  .login-card label,
-  .login-small,
-  .login-signin span {
-    font-size: 14px;
+  .login-card label {
+    font-size: 13px;
   }
 
   .login-card input {
-    height: 48px;
+    height: 44px;
     font-size: 13px;
   }
 
   .login-toggle {
-    height: 48px;
+    height: 44px;
   }
 
   .login-submit {
-    height: 52px;
-    font-size: 16px;
+    padding: 11px 20px;
+    font-size: 14px;
   }
 
+  .login-signin span,
   .login-signin-link {
-    font-size: 14px;
+    font-size: 13px;
   }
 }
 
+/* Mengurangi animasi jika diperlukan */
 @media (prefers-reduced-motion: reduce) {
   body.login-page * {
     transition: none !important;
