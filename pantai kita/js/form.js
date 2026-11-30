@@ -117,7 +117,7 @@ function handleCheckout(e) {
     return;
   }
 
-  window.location.href = "tiket.html";
+  window.location.href = "bayar.html";
 }
 
 document.getElementById("booking-form").addEventListener("submit", handleCheckout);
