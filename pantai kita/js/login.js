@@ -1,9 +1,7 @@
-/* login.js - Halaman Login Pantai Kita */
 document.addEventListener('DOMContentLoaded', () => {
   const Auth = window.PantaiKitaAuth;
   const HALAMAN_TUJUAN = 'index.html';
 
-  // Sudah login? Tidak perlu melihat halaman login lagi.
   if (Auth.isLoggedIn()) {
     window.location.replace(HALAMAN_TUJUAN);
     return;
@@ -16,11 +14,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const emailError = document.getElementById('emailError');
   const passwordError = document.getElementById('passwordError');
 
-  // Show / hide password
   toggle.addEventListener('click', () => {
     const show = password.type === 'password';
     password.type = show ? 'text' : 'password';
-    // Pergantian ikon diatur CSS lewat aria-pressed (lihat .login-toggle di login.css)
     toggle.setAttribute('aria-pressed', String(show));
     toggle.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
     password.focus();
@@ -60,8 +56,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!okEmail) { email.focus(); return; }
     if (!okPass) { password.focus(); return; }
 
-    // TODO: ganti dengan autentikasi ke server. Sekarang: simpan sesi ke localStorage.
-    // (Password sengaja TIDAK disimpan.)
     if (!Auth.login(email.value)) {
       setError(email, emailError, 'Penyimpanan browser tidak tersedia, login tidak dapat disimpan.');
       return;

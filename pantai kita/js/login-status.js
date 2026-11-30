@@ -1,18 +1,8 @@
-/* =====================================================
-   login-status.js = SESI LOGIN (Web Storage / localStorage)
-   Dipakai semua halaman. Pasang di <head>:
-     <script src="js/login-status.js"></script>
-   - Menyimpan status login + data profil (email, nama, bio, foto)
-   - Tetap tersimpan saat refresh, pindah halaman, atau browser ditutup
-   - Hanya terhapus lewat tombol Logout (Auth.logout())
-   - Otomatis mengganti tombol "Login" di navbar menjadi foto profil
-   ===================================================== */
 (function () {
   'use strict';
 
   var KEY = 'pantaiKitaUser';
 
-  // Avatar default (siluet warna #245B60)
   var DEFAULT_AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
     '<rect width="64" height="64" fill="#B0ECEA"/>' +
@@ -21,7 +11,6 @@
     '</svg>'
   );
 
-  /* ---------- akses storage ---------- */
   function getUser() {
     try {
       var raw = localStorage.getItem(KEY);
@@ -38,13 +27,12 @@
       localStorage.setItem(KEY, JSON.stringify(user));
       return true;
     } catch (e) {
-      return false; // penyimpanan penuh / diblokir
+      return false; 
     }
   }
 
   function isLoggedIn() { return getUser() !== null; }
 
-  // Nama awal diambil dari email: "budi.santoso@mail.com" -> "Budi Santoso"
   function nameFromEmail(email) {
     return email.split('@')[0]
       .replace(/[._\-+]+/g, ' ')
@@ -66,10 +54,9 @@
   }
 
   function logout() {
-    try { localStorage.removeItem(KEY); } catch (e) { /* abaikan */ }
+    try { localStorage.removeItem(KEY); } catch (e) {}
   }
 
-  // Dipakai halaman yang butuh login (profil.html)
   function requireLogin(redirectTo) {
     if (!isLoggedIn()) {
       window.location.replace(redirectTo || 'login.html');
@@ -82,7 +69,6 @@
     return user && user.photo ? user.photo : DEFAULT_AVATAR;
   }
 
-  /* ---------- navbar: "Login" <-> foto profil ---------- */
   function renderNavbar() {
     var user = getUser();
     document.documentElement.classList.toggle('is-logged-in', !!user);
@@ -92,7 +78,7 @@
 
     var old = nav.querySelector('.nav-avatar');
     if (old) old.remove();
-    if (!user) return; // tombol Login tampil normal
+    if (!user) return; 
 
     var link = document.createElement('a');
     link.href = 'profil.html';
@@ -111,7 +97,6 @@
     else nav.appendChild(link);
   }
 
-  // Tandai segera (sebelum halaman digambar) supaya tulisan "Login" tidak sempat berkedip
   if (isLoggedIn()) document.documentElement.classList.add('is-logged-in');
 
   if (document.readyState === 'loading') {
@@ -120,7 +105,6 @@
     renderNavbar();
   }
 
-  // Sinkron antar tab (mis. logout di tab lain)
   window.addEventListener('storage', function (e) {
     if (e.key === KEY || e.key === null) renderNavbar();
   });

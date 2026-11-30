@@ -5,16 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pantai Kita - Profil Saya</title>
 
-  <!-- Font: Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Gaya sama dengan login.html + tambahan khusus profil -->
   <link rel="stylesheet" href="css/login.css">
   <link rel="stylesheet" href="css/profil.css">
 
-  <!-- Proteksi halaman: belum login -> otomatis ke login.html -->
   <script src="js/login-status.js"></script>
   <script>PantaiKitaAuth.requireLogin('login.html');</script>
 </head>
@@ -34,7 +31,6 @@
 
       <form id="profilForm" novalidate>
 
-        <!-- Foto profil -->
         <div class="profil-photo">
           <div class="profil-avatar">
             <img id="avatarImg" src="" alt="Foto profil">

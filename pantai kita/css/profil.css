@@ -1,9 +1,3 @@
-/* ============================================================
-   profil.css - gaya khusus halaman profil (profil.html)
-   Dasar tampilan (card, input, tombol) memakai css/login.css,
-   jadi login.css harus dimuat lebih dulu.
-   ============================================================ */
-
 .profil-photo { position: relative; width: 90px; height: 90px; margin: 0 auto 22px; }
 .profil-avatar {
   width: 90px; height: 90px;
