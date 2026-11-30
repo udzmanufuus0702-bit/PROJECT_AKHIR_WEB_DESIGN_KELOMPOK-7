@@ -207,8 +207,10 @@
 
 @media (max-width: 600px) {
   .profil-photo {
-    width: 94px;
-    height: 94px;
+  position: relative;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto;
   }
 
   .profil-avatar {
@@ -221,8 +223,12 @@
     height: 33px;
   }
 
-  .profil-photo-hint {
-    margin-bottom: 20px;
+ .profil-photo-hint {
+  display: block;
+  margin: 10px 0 24px;
+  text-align: center;
+  font-size: 11px;
+  color: #4e918b;
   }
 
   .profil-logout {
@@ -237,4 +243,14 @@
   .profil-toast {
     transition: none !important;
   }
+}
+
+/* Sembunyikan input file bawaan browser */
+#photoInput {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
 }
