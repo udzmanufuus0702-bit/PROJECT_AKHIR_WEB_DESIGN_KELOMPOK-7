@@ -18,12 +18,6 @@
 
 .page-tentang main { flex: 1; }
 
-.page-tentang .nav-links a.active {
-  color: var(--tk-primary);
-  border-bottom: 3px solid var(--tk-primary);
-  padding-bottom: 4px;
-}
-
 .tk-hero {
   position: relative;
   width: 100%;
