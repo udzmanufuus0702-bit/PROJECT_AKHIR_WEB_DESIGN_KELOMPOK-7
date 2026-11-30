@@ -1,0 +1,159 @@
+
+/* =========================
+   REGISTER PAGE
+========================= */
+
+.register-wrap {
+  padding-top: 55px;
+  padding-bottom: 55px;
+}
+
+.register-card {
+  max-width: 568px;
+  padding: 42px 48px;
+  border: 1.5px solid #87d8d2;
+  background: #FFFFFF;
+  border-radius: 36px;
+}
+
+.register-card h1 {
+  margin-bottom: 8px;
+  color: #245B60;
+  font-size: 32px;
+  text-align: center;
+}
+
+.register-subtitle {
+  margin: 0 0 28px;
+  color: #7FAFAD;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.register-card .login-field {
+  margin-bottom: 16px;
+}
+
+.register-card label {
+  font-size: 15px;
+}
+
+.register-card input {
+  background: #E0F4F2;
+  border: 1.5px solid #87D8D2;
+  border-radius: 50px;
+  height: 52px;
+  font-size: 14px;
+}
+
+.register-card input:focus {
+  background: #FFFFFF;
+  border-color: #245B60;
+}
+
+.register-card input::placeholder {
+  color: #7FAFAD;
+  font-weight: 500;
+}
+
+.register-card .login-input-wrap input {
+  padding-right: 55px;
+}
+
+/* Sign In */
+.register-signin {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.register-signin span {
+  font-size: 14px;
+}
+
+/* Tombol Sign Up */
+.register-card .login-submit {
+  height: 54px;
+  background: #87CEC9;
+  color: #245B60;
+  font-size: 16px;
+}
+
+.register-card .login-submit:hover {
+  background: #70BEB8;
+}
+
+/* Notifikasi */
+.register-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 9999;
+
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 12px 22px;
+
+  background: #245B60;
+  color: #FFFFFF;
+  border-radius: 50px;
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 15px);
+  transition: .25s ease;
+}
+
+.register-toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+
+  .register-wrap {
+    padding: 85px 16px 30px;
+  }
+
+  .register-card {
+    max-width: 460px;
+    padding: 32px 24px;
+    border-radius: 30px;
+  }
+
+  .register-card h1 {
+    font-size: 27px;
+  }
+
+  .register-subtitle {
+    font-size: 11px;
+  }
+
+  .register-card label {
+    font-size: 14px;
+  }
+
+  .register-card input {
+    height: 48px;
+    font-size: 13px;
+  }
+
+  .register-card .login-submit {
+    height: 50px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .register-card *,
+  .register-toast {
+    transition: none !important;
+  }
+}

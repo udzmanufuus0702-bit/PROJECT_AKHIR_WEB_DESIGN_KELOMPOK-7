@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Pantai Kita - Sign Up</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/register.css">
+
+  <script src="js/login-status.js" defer></script>
+  <script src="js/register.js" defer></script>
+</head>
+
+<body class="login-page">
+
+  <a href="index.html" class="login-back">
+    &lt; Kembali Ke Beranda
+  </a>
+
+  <main class="login-wrap register-wrap">
+
+    <section class="login-card register-card">
+
+      <a href="index.html" class="login-logo">
+        <img src="image/logo.png" alt="Pantai Kita">
+      </a>
+
+      <h1>Buat Akun</h1>
+
+      <p class="register-subtitle">
+        Daftar dan mulai jelajahi wisata Pantai Kita!
+      </p>
+
+      <form id="registerForm" novalidate>
+
+        <!-- Nama -->
+        <div class="login-field">
+          <label for="nama">Nama Lengkap</label>
+
+          <input
+            type="text"
+            id="nama"
+            name="nama"
+            placeholder="Masukkan Nama Lengkap"
+            maxlength="50"
+            autocomplete="name"
+          >
+
+          <p class="login-error" id="namaError" role="alert"></p>
+        </div>
+
+        <!-- Email -->
+        <div class="login-field">
+          <label for="email">Email</label>
+
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Masukkan Akun Email"
+            autocomplete="email"
+          >
+
+          <p class="login-error" id="emailError" role="alert"></p>
+        </div>
+
+        <!-- Password -->
+        <div class="login-field">
+          <label for="password">Password</label>
+
+          <div class="login-input-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Buat Password"
+              autocomplete="new-password"
+            >
+
+            <button
+              type="button"
+              class="login-toggle"
+              id="togglePassword"
+              aria-label="Tampilkan password"
+              aria-pressed="false"
+            >
+              <svg class="eye-off" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+
+              <svg class="eye-on" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+
+          <p class="login-error" id="passwordError" role="alert"></p>
+        </div>
+
+        <!-- Konfirmasi Password -->
+        <div class="login-field">
+          <label for="confirmPassword">Konfirmasi Password</label>
+
+          <div class="login-input-wrap">
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Masukkan Ulang Password"
+              autocomplete="new-password"
+            >
+
+            <button
+              type="button"
+              class="login-toggle"
+              id="toggleConfirmPassword"
+              aria-label="Tampilkan konfirmasi password"
+              aria-pressed="false"
+            >
+              <svg class="eye-off" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+
+              <svg class="eye-on" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+
+          <p class="login-error" id="confirmError" role="alert"></p>
+        </div>
+
+        <!-- Sudah punya akun -->
+        <div class="login-signin register-signin">
+          <span>Sudah Punya Akun?</span>
+          <a href="login.html" class="login-signin-link">
+            Sign In
+          </a>
+        </div>
+
+        <!-- Tombol daftar -->
+        <button type="submit" class="login-submit">
+          Sign Up
+        </button>
+
+      </form>
+
+    </section>
+
+  </main>
+
+  <div class="profil-toast" id="registerToast"
+    role="status" aria-live="polite"></div>
+
+</body>
+</html>
