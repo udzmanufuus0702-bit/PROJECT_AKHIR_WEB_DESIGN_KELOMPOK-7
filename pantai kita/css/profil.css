@@ -48,3 +48,29 @@
   margin: 0 0 16px; padding: 10px 14px; border-radius: 10px;
   background: #fff; color: #B3261E; font-size: 13px; font-weight: 600;
 }
+
+.profil-toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  background: #245B60;
+  color: #FFFFFF;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s ease;
+  z-index: 9999;
+  text-align: center;
+  max-width: calc(100% - 32px);
+}
+
+.profil-toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
