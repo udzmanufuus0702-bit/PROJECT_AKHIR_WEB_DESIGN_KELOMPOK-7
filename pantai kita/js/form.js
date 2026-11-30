@@ -1,8 +1,21 @@
+const params = new URLSearchParams(window.location.search);
+const namaPantaiURL = params.get("pantai");
+
+const indexPantaiURL = namaPantaiURL
+  ? DATA_PANTAI.findIndex(function (p) {
+      return p.nama_pantai.toLowerCase() === namaPantaiURL.toLowerCase();
+    })
+  : -1;
+
 const state = {
-  beachIndex: DATA_PANTAI.findIndex(function (p) { return p.nama_pantai === "Pantai Drini"; }),
+  beachIndex: indexPantaiURL !== -1
+    ? indexPantaiURL
+    : DATA_PANTAI.findIndex(function (p) {
+        return p.nama_pantai === "Pantai Drini";
+      }),
   dewasa: 2,
   anak: 1,
-  parkir: "motor" 
+  parkir: "motor"
 };
 
 function todayISO() {
