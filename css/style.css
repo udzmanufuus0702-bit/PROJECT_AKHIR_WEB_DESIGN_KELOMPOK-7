@@ -102,12 +102,30 @@ html.is-logged-in .nav-right > .btn-login { display: none; }
 .nav-avatar:hover { box-shadow: 0 0 0 3px rgba(25, 136, 127, .35); transform: scale(1.05); }
 
 @media (max-width: 860px) {
-  .navbar { flex-wrap: wrap; justify-content: center; }
-  .nav-right { flex-wrap: wrap; justify-content: center; gap: 14px 22px; }
+  .navbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 10px 16px;
+  }
+  .nav-right { display: contents; }
+
+  .logo { grid-column: 1; grid-row: 1; }
+  .search-btn { grid-column: 3; grid-row: 1; }
+  .btn-login,
+  .nav-avatar { grid-column: 4; grid-row: 1; }
+  .btn-login { padding: 6px 20px; }
+  .nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    gap: 8px;
+  }
 }
 
 @media (max-width: 520px) {
-  .nav-links { gap: 14px; }
+  .nav-links { font-size: .95rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
